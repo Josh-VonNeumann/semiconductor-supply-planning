@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Does pretraining help with eight weeks of orders? | Inventory studies</title>
+<link rel="stylesheet" href="../studies.css">
+</head>
+<body>
+<main>
+<header><span class="cap">01 &nbsp; Inventory &nbsp; / &nbsp; Technical studies</span>
+<div class="row"><a href="../../index.html">← Inventory dashboard</a><a href="../index.html">All studies</a><a href="https://github.com/Josh-VonNeumann/semiconductor-supply-planning/tree/main/extensions/timesfm">Code and methods</a></div></header>
+<nav class="tabs" aria-label="Inventory studies">
+<a href="../statistical/index.html">A &nbsp; Statistical forecasting</a>
+<a href="../timesfm/index.html" aria-current="page">B &nbsp; TimesFM</a>
+<a href="../launch/index.html">C &nbsp; New products</a>
+</nav>
+<h1>Does pretraining help with eight weeks of orders?</h1>
+<p class="intro">Compare Google TimesFM 2.5 with simple baselines on four-week demand totals. The model runs locally without fine-tuning. The charts use saved results.</p>
+<div class="controls">
+<label>Sample design<select id="sample"><option value="first">First observed weeks · changing sample</option><option value="same">Same 59 pairs · fixed forecast dates</option></select></label>
+<label>History available<select id="length" aria-label="History available"></select></label>
+</div>
+<div aria-live="polite"><div class="metrics" id="metrics"></div><p class="finding" id="finding"></p></div>
+<div class="split">
+<div class="scroll"><table aria-label="Short-history absolute error and signed bias">
+<thead><tr><th>Forecast</th><th>4-week WAPE ↓</th><th>Bias</th></tr></thead><tbody id="short"></tbody></table></div>
+<aside><h3>How stable is the difference?</h3><p id="uncertainty"></p>
+<p class="note">The interval resamples whole SKUs 5,000 times, keeping their distribution centers together. Common demand shocks and repeated comparisons can still affect the ranking.</p></aside>
+</div>
+<p class="note">WAPE is the sum of absolute errors in four-week totals divided by total orders. Negative bias means underforecasting. The main TimesFM forecast sums weekly means. The median variant sums weekly medians as a sensitivity check.</p>
+<details><summary>Which histories qualify?</summary><p id="sampleNote"></p>
+<p>The first recorded order may come after launch. Missing outcomes can change the sample. This test scores forecasts only. The inventory comparison below uses a separate set of longer histories to estimate safety buffers.</p></details>
+<section>
+<div class="row"><h2>Does better accuracy reduce stock?</h2><span class="meta">Separate 52-week inventory replay &nbsp; / &nbsp; 200 supply paths</span></div>
+<p>Compare raw P90 targets or search over 61 multipliers per model. Inventory position includes confirmed inbound orders.</p>
+<div class="controls">
+<label>Inventory sample<select id="period"><option value="136">Weeks 136–187 · 80 pairs</option><option value="84">Weeks 84–135 · 102 pairs</option></select></label>
+<label>Service requirement<select id="goal"><option value="180">95% fill in 180 of 200 runs</option><option value="194">95% fill in 194 of 200 runs</option><option value="0">95% fill on average</option></select></label>
+<label>Target multiplier<select id="search"><option value="0">Fixed at 100%</option><option value="1">Search 90% to 150% · retrospective</option></select></label>
+</div>
+<div class="scroll"><table aria-label="Inventory performance by model"><thead><tr><th>Method</th><th>4-week WAPE ↓</th><th>Multiplier</th><th>Mean fill</th><th>Runs ≥95%</th><th>Stock (wk)</th></tr></thead><tbody id="ops"></tbody></table></div>
+<p class="finding" id="decision" aria-live="polite"></p>
+<p class="note" id="frozen"></p>
+<details><summary>What does the multiplier search measure?</summary>
+<p>The search picks the lowest average stock meeting the selected requirement for each method. It uses outcomes from the displayed period, so it only describes what would have worked in that period. An infeasible method is shown at its best service level. The two windows use different SKU groups and reset starting balances.</p>
+<p>With a 20% delay risk, mix three- and four-week demand. Forecast methods use 32 weeks of inputs plus 15 weeks for calibration. The direct block rule uses 12 weeks. All methods assume zero orders for missing entries and permit same-week transfers. Only supplier delay events change across paths.</p></details>
+</section>
+<footer><span>Historical Intel orders &nbsp; / &nbsp; Simulated operations</span>
+<div class="row"><a href="short_history.csv">Forecast CSV</a><a href="grid.csv">Inventory search CSV</a><a href="../launch/index.html">Next · New products →</a><a href="https://github.com/Josh-VonNeumann/semiconductor-supply-planning/tree/main/extensions/timesfm">Reproduce on GitHub</a></div></footer>
+</main>
+<script src="data.js"></script>
+<script src="../common.js"></script>
+<script>
+const historyRows=loadTable("short_history"), grid=loadTable("grid"), inventory=loadTable("inventory");
+function renderShort(){
+  const first=val("sample")==="first";
+  const rows=historyRows.filter(r=>r.sample===val("sample")&&r.weeks===Number(val("length"))).sort((a,b)=>a.wape4-b.wape4);
+  const fm=rows.find(r=>r.model==="TimesFM mean"), ar=rows.find(r=>r.model==="AR(1)");
+  const delta=fm.wape4-ar.wape4;
+  metrics("metrics",[
+    ["TimesFM error",pct(fm.wape4),"Four-week totals · lower is better"],
+    ["AR(1) error",pct(ar.wape4),"TimesFM minus AR(1) "+points(delta)],
+    ["Scored pairs",fm.pairs+" / "+fm.eligible,fm.skus+" SKUs with complete outcomes"]
+  ]);
+  $("finding").textContent=nameOf(rows[0].model)+" has the lowest error in this sample. TimesFM beats AR(1) on "+fm.wins_vs_AR+" of "+fm.pairs+" pairs. Larger orders have more influence on aggregate WAPE.";
+  $("short").innerHTML=rows.map(r=>row([nameOf(r.model),bar(r.wape4,1,pct(r.wape4)),pct(r.bias4)],r===fm?"best":"")).join("");
+  $("uncertainty").textContent="The 95% bootstrap interval for the TimesFM minus AR(1) error difference runs from "+points(fm.cluster_p025)+" to "+points(fm.cluster_p975)+". "+(fm.cluster_p025<=0&&fm.cluster_p975>=0?"It includes zero, so the ranking is uncertain.":"It excludes zero in this sample.");
+  $("sampleNote").textContent=first?"For each SKU–center pair, start at its first observation after week 1 and require consecutive records through the input window. Four complete future weeks are required for scoring. Changing the history length can change both the pairs and forecast dates.":"Use the same 59 pairs with 16 consecutive observed weeks and the same outcomes in relative weeks 17–20. Only the visible input length varies.";
+}
+function lengths(){
+  const n=Number(val("length")), allowed=val("sample")==="first"?[4,8,12,16,24,32]:[4,8,12,16];
+  $("length").innerHTML=allowed.map(k=>'<option value="'+k+'">'+k+' weeks</option>').join("");
+  $("length").value=allowed.includes(n)?n:8;
+  renderShort();
+}
+function renderOps(){
+  const start=Number(val("period")),minimum=Number(val("goal")),search=val("search")==="1";
+  const pool=t=>grid.filter(r=>r.start===t&&(search||r.target_pct===100));
+  const select=rs=>rs.filter(r=>minimum?r.hits>=minimum:r.fill>=.95).sort((a,b)=>a.wos-b.wos||b.hits-a.hits||b.fill-a.fill)[0];
+  const all=pool(start), best=select(all);
+  $("ops").innerHTML=["Block P90","AR(1)","SARIMA13","TimesFM mean"].map(m=>{
+    const same=all.filter(r=>r.model===m);
+    const pick=select(same), r=pick||same.sort((a,b)=>minimum?b.hits-a.hits:b.fill-a.fill)[0];
+    const pred=inventory.find(v=>v.start===start&&v.gap==="zero"&&v.model===m);
+    return row([nameOf(m)+(pick?"":" †"),pct(pred.WAPE4),r.target_pct+"%",pct(r.fill),r.hits+" / 200",weeks(r.wos)],r===best?"best":"");
+  }).join("");
+  $("decision").textContent=(best?nameOf(best.model)+" at "+best.target_pct+"% uses the least qualifying stock, "+weeks(best.wos)+" weeks.":"No tested policy qualifies.")+($("ops").textContent.includes("†")?" † No qualifying setting for this method.":"")+(search?" This is a retrospective comparison.":"");
+  const early=select(pool(84));
+  if(early){
+    const late=pool(136).find(r=>r.model===early.model&&r.target_pct===early.target_pct);
+    $("frozen").textContent="Across periods, carrying forward the earlier choice of "+nameOf(early.model)+" at "+early.target_pct+"% gives "+pct(late.fill)+" fill and "+weeks(late.wos)+" weeks of stock in weeks 136–187.";
+  } else $("frozen").textContent="The earlier window has no qualifying policy to carry forward at this setting.";
+}
+listen(["sample"],lengths);
+listen(["length"],renderShort);
+listen(["period","goal","search"],renderOps);
+</script>
+</body>
+</html>

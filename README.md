@@ -12,6 +12,8 @@ Two weekly planning decisions in Python, NumPy and SQL. The first uses historica
 
 ## 01 · Inventory and cross-shipping
 
+[Explore three technical studies](https://josh-vonneumann.github.io/semiconductor-supply-planning/extensions/) · [Methods, code and reproducible results](extensions/README.md)
+
 **Decision.** In a simulation with a 20% weekly supplier delay probability and same-week cross-shipping, the adaptive P90 rule uses the least average stock among tested policies that meet **95% mean unit fill**. If the requirement is to achieve 95% fill in at least 90% of the simulated years, choose the **five-week target**. Its extra 0.28 weeks of stock increases the share of qualifying runs from 75% to 96%. Verify lane times, shipment eligibility and premiums before relying on cross-shipping.
 
 | Buy target with cross-shipping | Mean fill | Mean closing stock in weeks | Runs reaching 95% fill | Orders cross-shipped by volume |

@@ -1,0 +1,4 @@
+*.safetensors
+*.npz
+*.npz.tmp
+intel.csv

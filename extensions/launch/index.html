@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can an older chip guide a new product launch? | Inventory studies</title>
+<link rel="stylesheet" href="../studies.css">
+</head>
+<body>
+<main>
+<header><span class="cap">01 &nbsp; Inventory &nbsp; / &nbsp; Technical studies</span>
+<div class="row"><a href="../../index.html">← Inventory dashboard</a><a href="../index.html">All studies</a><a href="https://github.com/Josh-VonNeumann/semiconductor-supply-planning/tree/main/extensions/launch">Code and methods</a></div></header>
+<nav class="tabs" aria-label="Inventory studies">
+<a href="../statistical/index.html">A &nbsp; Statistical forecasting</a>
+<a href="../timesfm/index.html">B &nbsp; TimesFM</a>
+<a href="../launch/index.html" aria-current="page">C &nbsp; New products</a>
+</nav>
+<h1>Can an older chip guide a new product launch?</h1>
+<p class="intro">After eight calendar weeks of orders, compare local estimates with network forecasts and demand patterns borrowed from a previous generation. Check what can be delivered before the first new purchase arrives.</p>
+<div class="controls">
+<label>Evaluation period<select id="period"><option value="4q">Generation 4 · First 13 planning weeks</option><option value="4y">Generation 4 · Full 52 weeks</option><option value="5q">Generation 5 · First 13 planning weeks</option></select></label>
+<label>Missing observations<select id="gap"><option value="zero">Zero orders</option><option value="carry">Last observed order</option></select></label>
+</div>
+<div aria-live="polite"><div class="metrics" id="metrics"></div><p class="finding" id="finding"></p></div>
+<section>
+<div class="row"><h2>Service and inventory at launch</h2><span class="meta" id="sample"></span></div>
+<div class="scroll"><table aria-label="Launch policies">
+<thead><tr><th>Demand estimate</th><th>Target multiplier</th><th>Mean fill</th><th>Stock (wk)</th><th id="last"></th></tr></thead>
+<tbody id="policies"></tbody></table></div>
+<p class="note" id="explain"></p>
+<p class="note">* Matched stage is an exploratory comparison added after inspecting the fourth generation. It uses the previous-generation multiplier unchanged. Generation 5 provides a shorter follow-up.</p>
+<details><summary>How do the models share information?</summary>
+<p>The local rule uses each center’s recent three- and four-week order totals. The network rule splits each SKU-wide demand scenario using the last eight weeks of center shares. A center with no orders starts with a zero share. All five centers stay in the simulation.</p>
+<p>Previous generation gives half the weight to a related product’s growth ratios, scaled to the current SKU’s order volume. Matched stage samples the older product at a similar age rather than using its most recent history. Age starts at the first recorded network order. Actual launch dates are unknown.</p>
+<p>When no older generation of the same product offering qualifies, or when 22 weeks of history are available, both variants use network shares. Product offering is a proxy for similarity. The data cannot establish interchangeability.</p></details>
+<details><summary>How were the inventory targets chosen?</summary>
+<p>On 14 third-generation SKUs, test 91 target multipliers per method. Select the least stock meeting 95% annual unit fill in at least 180 of 200 supplier paths. Freeze each method’s setting before the fourth-generation replay. Each SKU starts its own clock and shares delay events by calendar week.</p>
+<p id="limit"></p><p id="match"></p></details>
+</section>
+<section>
+<div class="row"><h2>First purchase for SKU-C-4</h2>
+<label>Center<select id="dc"><option>ALPHA</option><option>BETA</option><option selected>DELTA</option><option>EPSILON</option><option>GAMMA</option></select></label></div>
+<p class="note">Fixed example · Week 83 · Zero orders in missing weeks · First supplier path. This example stays separate from the controls above.</p>
+<div class="scroll"><table aria-label="First purchase by target method">
+<thead><tr><th>Method</th><th>Mean demand</th><th>P90</th><th>Safety stock</th><th>Scaled target</th><th>New purchase</th></tr></thead><tbody id="orders"></tbody></table></div>
+<p class="finding" aria-live="polite" id="trace"></p>
+<p class="note">Demand covers three or four weeks, depending on lead time. Safety stock here is P90 minus expected demand. The multiplier applies to the full P90. The purchase covers any positive gap between that scaled target and stock on hand plus open orders.</p>
+</section>
+<footer><span>Historical Intel orders &nbsp; / &nbsp; Simulated operations</span>
+<div class="row"><a href="outcomes.csv">Results CSV</a><a href="service_bound.csv">Service ceiling</a><a href="decisions.csv">First purchases</a><a href="https://github.com/Josh-VonNeumann/semiconductor-supply-planning/tree/main/extensions/launch">Reproduce on GitHub</a></div></footer>
+</main>
+<script src="data.js"></script>
+<script src="../common.js"></script>
+<script>
+const results=loadTable("outcomes"), caps=loadTable("service_bound"), orders=loadTable("decisions");
+function compare(){
+  const [g,kind]=val("period"), year=kind==="y";
+  const filter=r=>r.gen===Number(g)&&r.gap===val("gap");
+  const rows=results.filter(filter), bound=caps.find(filter);
+  const local=rows.find(r=>r.model==="Local"), stage=rows.find(r=>r.model==="AgeMatch");
+  const fill=year?"fill":"fill13",stock=year?"stock":"stock13";
+  const change=stage[fill]-local[fill], extra=stage[stock]-local[stock];
+  metrics("metrics",[
+    ["Matched stage vs. local",points(change),"Change in "+(year?"annual":"13-week")+" fill"],
+    ["Additional stock",signed(extra)+" wk",weeks(local[stock])+" → "+weeks(stage[stock])+" weeks on hand"],
+    year?["Local runs ≥95%",local.hits+" / 200","180 runs required"]:["Mean fill ceiling",pct(bound.fill13_max),"With initial supply held fixed"]
+  ]);
+  $("finding").textContent=year?"The local rule selected on generation 3 meets the annual requirement here. Check the first 13 weeks separately for exposure during ramp-up.":"Before new purchases arrive, an average of "+num(bound.missed_before_receipts)+" units go unserved. Even perfect service afterward leaves average fill below 95%. Check pre-positioned stock and earlier delivery options.";
+  $("sample").textContent=local.skus+" SKUs · "+local.donors+" with an earlier generation · 200 paths";
+  $("last").textContent=year?"Runs ≥95%":"First 4-week WAPE ↓";
+  $("policies").innerHTML=rows.map(r=>row([nameOf(r.model),r.scale+"%",pct(r[fill]),bar(r[stock],year?3.6:7,weeks(r[stock])),year?r.hits+" / 200":pct(r.wape_1)],r===local?"best":r===stage?"extra":"")).join("");
+  $("explain").textContent="The green row is the policy selected on generation 3. Stock measures average closing units divided by mean weekly orders over the selected period. "+(year?"Annual fill combines 52 planning weeks for each SKU.":"WAPE scores each center’s first four-week total forecast after eight calendar weeks.");
+  $("limit").textContent="Each path starts with two weeks on hand and one due next week. New orders take two weeks, or three with a 20% delay probability. Assume all demand is met after the first new delivery. Under the original transfer rules, at most "+bound.hits13_max+" of 200 runs could reach 95% fill in the first 13 weeks for this sample.";
+  const eq=loadTable("equal_stock").find(r=>r.gen===4&&r.weeks===52);
+  $("match").textContent="Stock-matched diagnostic (generation 4, 52 weeks, zero-filled gaps). When both rules hold about "+weeks(eq.local_stock)+" weeks of inventory, matched stage reaches 95% in "+eq.age_hits+" runs and local history in "+eq.local_hits+". This comparison uses a multiplier chosen after observing the outcomes.";
+}
+function trace(){
+  const rows=orders.filter(r=>r.dc===val("dc"));
+  $("orders").innerHTML=rows.map(r=>row([nameOf(r.model),num(r.expected),num(r.p90),num(r.ss90),num(r.target),num(r.ordered)],r.model==="AgeMatch"?"extra":"")).join("");
+  const a=rows.find(r=>r.model==="AgeMatch");
+  $("trace").textContent="Matched stage at "+a.dc+" targets "+num(a.target)+" units. After "+num(a.opening)+" on hand and "+num(a.pipeline)+" inbound, order "+num(a.ordered)+". "+(a.lost?num(a.lost)+" units still go unserved this week.":"All recorded orders at this center are served this week.");
+}
+listen(["period","gap"],compare);
+listen(["dc"],trace);
+</script>
+</body>
+</html>

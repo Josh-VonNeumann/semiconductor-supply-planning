@@ -75,7 +75,7 @@ select{appearance:none;border:0;padding:0;background:none}section{padding-top:14
 </head>
 <body>
 <main>
-<nav><span class="cap">Semiconductor supply planning &nbsp; / &nbsp; 01 &nbsp; Inventory</span><div class="row"><a href="https://github.com/Josh-VonNeumann/semiconductor-supply-planning">GitHub</a><a href="Semiconductor-Supply-Planning.pdf">PDF brief</a><a href="foundry/index.html">02 &nbsp; Foundry recovery →</a></div><span class="print warn">Historical orders · Simulated operations</span></nav>
+<nav><span class="cap">Semiconductor supply planning &nbsp; / &nbsp; 01 &nbsp; Inventory</span><div class="row"><a href="extensions/index.html">Technical studies</a><a href="https://github.com/Josh-VonNeumann/semiconductor-supply-planning">GitHub</a><a href="Semiconductor-Supply-Planning.pdf">PDF brief</a><a href="foundry/index.html">02 &nbsp; Foundry recovery →</a></div><span class="print warn">Historical orders · Simulated operations</span></nav>
 <h1>How much inventory buys 95% service?</h1>
 <p class="lead">Compare four replenishment rules across five distribution centers. Each simulation replays the same Intel orders under a different supplier delay schedule.</p>
 <div class="controls">
@@ -113,6 +113,9 @@ select{appearance:none;border:0;padding:0;background:none}section{padding-top:14
 <p><b>Order data.</b> Manary &amp; Willems (2022), <i>M&amp;SOM</i>, <a href="https://doi.org/10.1287/msom.2020.0933">doi.org/10.1287/msom.2020.0933</a>. The public panel has 26,114 records. At week 135, retain SKUs with eight complete weeks in at least two centers. Of 4,160 subsequent cells, 262 are missing. Treating gaps as zero or carrying forward the last order are alternative assumptions.</p>
 <p><b>Decision timing.</b> Before seeing orders, top up stock plus open POs toward a fixed multiple of the eight-week mean or the P90 of three- and four-week demand blocks from the last 12 weeks. The delay risk weights the four-week blocks. A shared weekly shock extends the two-week lead time by one week. Start with two weeks on hand and one due next week.</p>
 <p><b>Limits.</b> After local demand, same-week cross-shipping can use up to 10% of opening stock, retaining one week of average orders. Unserved units are lost. Stock weeks equal average closing inventory divided by average weekly orders. The simulation excludes freight costs. Only supplier delays vary across runs. This study makes no claims about Intel's actual inventory or service.</p></section>
+<details><summary>Explore the inventory models</summary>
+<p>Compare <a href="extensions/statistical/index.html">statistical forecasts</a>, test <a href="extensions/timesfm/index.html">TimesFM on short histories</a> or plan <a href="extensions/launch/index.html">safety stock for a new product</a>. Each study has its own controls and sample.</p>
+</details>
 <details><summary>Source, scope and reproducibility</summary>
 <p>Intel microprocessor orders from <a href="https://pubsonline.informs.org/doi/10.1287/msom.2020.0933">Manary &amp; Willems (2022)</a>, available in the <a href="https://github.com/INFORMSJoC/2022.0136/blob/main/README.md">INFORMS Journal on Computing research archive</a>. The original panel spans 187 weeks and 86 SKUs. Forecast issue dates are unavailable. Forecast fields are excluded from planning.</p>
 <p>Outputs are illustrative simulations. The historical order sequence is fixed. The 200 paths measure sensitivity to an assumed supply shock model, with no claim about future confidence or actual Intel service levels.</p>

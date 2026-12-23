@@ -1,0 +1,5 @@
+-r ../../requirements.txt
+torch==2.9.1
+timesfm==2.0.2
+safetensors==0.8.0
+huggingface_hub==0.36.2

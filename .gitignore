@@ -8,3 +8,7 @@ __pycache__/
 msom.2020.0933.csv
 intel-orders*.csv
 data/
+*.safetensors
+*.npz
+*.pt
+*.pth

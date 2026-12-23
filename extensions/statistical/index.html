@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What does a safety buffer buy? | Inventory studies</title>
+<link rel="stylesheet" href="../studies.css">
+</head>
+<body>
+<main>
+<header><span class="cap">01 &nbsp; Inventory &nbsp; / &nbsp; Technical studies</span>
+<div class="row"><a href="../../index.html">← Inventory dashboard</a><a href="../index.html">All studies</a><a href="https://github.com/Josh-VonNeumann/semiconductor-supply-planning/tree/main/extensions/statistical">Code and methods</a></div></header>
+<nav class="tabs" aria-label="Inventory studies">
+<a href="../statistical/index.html" aria-current="page">A &nbsp; Statistical forecasting</a>
+<a href="../timesfm/index.html">B &nbsp; TimesFM</a>
+<a href="../launch/index.html">C &nbsp; New products</a>
+</nav>
+<h1>What does a safety buffer buy?</h1>
+<p class="intro">Compare two demand forecasts against the inventory dashboard’s historical block rule. Keep the forecasts fixed and change how much protection to buy.</p>
+<div class="controls">
+<label>Order history<select id="period"><option value="136">Weeks 136–187 · 80 pairs</option><option value="84">Weeks 84–135 · 102 pairs</option></select></label>
+<label>Target for fitted models<select id="target"><option value="P90">90th percentile</option><option value="mean">Mean demand</option></select></label>
+<label>Missing observations<select id="gap"><option value="zero">Zero orders</option><option value="carry">Last observed order</option></select></label>
+</div>
+<div aria-live="polite"><div class="metrics" id="metrics"></div><p class="finding" id="finding"></p></div>
+<section>
+<div class="row"><h2>Forecast error and delivery performance</h2><span class="meta">20% delay risk &nbsp; / &nbsp; Same-week transfers &nbsp; / &nbsp; 200 runs</span></div>
+<div class="scroll"><table aria-label="Service by forecast method">
+<thead><tr><th>Method</th><th>4-week WAPE ↓</th><th>Mean unit fill</th><th>Stock (wk)</th><th>Runs ≥95% fill</th></tr></thead><tbody id="policies"></tbody></table></div>
+<p class="note">WAPE divides absolute errors in four-week totals by total orders across 49 rolling origins. Block P90 estimates the stock target directly and has no point forecast. Stock is mean closing inventory in weeks of demand.</p>
+</section>
+<section>
+<div class="row"><h2>Cost of switching from mean to P90</h2><span class="meta">Same model, orders and supplier paths</span></div>
+<div class="scroll"><table aria-label="Incremental service and inventory for the buffer">
+<thead><tr><th>Forecast</th><th>Mean target fill</th><th>P90 target fill</th><th>Fill change</th><th>Extra stock (wk)</th><th>P90 coverage</th></tr></thead><tbody id="buffer"></tbody></table></div>
+<p class="note">Coverage measures the share of three- and four-week order totals at or below the P90 target, weighted 80% and 20%. Unit fill measures orders actually served. The two metrics answer different questions.</p>
+<details><summary>How are the forecasts converted into purchase orders?</summary>
+<p>Each week the fitted models use the last 32 weeks. AR(1) uses one lag. The seasonal model also uses a 13-week lag, an exploratory quarterly cycle. A mean target mixes three- and four-week cumulative point forecasts. A P90 target adds the last 12 fully observed errors for each horizon and selects the weighted 90th percentile.</p>
+<p>The block rule uses rolling three- and four-week totals from the previous 12 weeks. All rules subtract opening stock and outstanding purchases from the target, with a floor of zero. Each window freezes its own eligible SKU–center pairs before scoring. The results depend on that mix.</p></details>
+</section>
+<footer><span>Historical Intel orders &nbsp; / &nbsp; Simulated operations</span>
+<div class="row"><a href="forecast_comparison.csv">Comparison CSV</a><a href="../timesfm/index.html">Next · TimesFM →</a><a href="https://github.com/Josh-VonNeumann/semiconductor-supply-planning/tree/main/extensions/statistical">Reproduce on GitHub</a></div></footer>
+</main>
+<script src="data.js"></script>
+<script src="../common.js"></script>
+<script>
+const data=loadTable("forecast_comparison");
+function render(){
+  const rows=data.filter(r=>r.start===Number(val("period")) && r.gap===val("gap"));
+  const get=(m,kind)=>rows.find(r=>r.rule===m+" "+kind);
+  const models=["AR(1)","SARIMA13"], baseline=rows.find(r=>r.rule==="Block P90");
+  const fitted=models.map(m=>get(m,val("target")));
+  const comparison=[baseline,...fitted];
+  const winner=comparison.filter(r=>r.hit_95>=.90).sort((a,b)=>a.stock_weeks-b.stock_weeks)[0];
+  const top=comparison.slice().sort((a,b)=>b.fill-a.fill)[0];
+  const leader=winner||top;
+  const title=r=>r.rule.replace("SARIMA13","SARIMA (13)");
+  metrics("metrics",[
+    [winner?"Lowest qualifying stock":"No qualifying rule",title(leader),winner?"Meets the reliability test":"Highest mean fill shown"],
+    ["Mean fill",pct(leader.fill),num(200*leader.hit_95)+" of 200 runs reach 95%"],
+    ["Closing stock",weeks(leader.stock_weeks)+" wk","Average across supply paths"]
+  ]);
+  const [ar,seasonal]=fitted;
+  $("finding").textContent=(winner?"The highlighted rule uses the least stock among those reaching 95% fill in at least 180 runs. ":"No rule reaches 95% fill in at least 180 runs. ")+
+    "SARIMA has "+(seasonal.WAPE4<ar.WAPE4?"lower":"higher")+" forecast error than AR(1). Its mean fill is "+points(seasonal.fill-ar.fill)+" relative to AR(1).";
+  $("policies").innerHTML=comparison.map(r=>row([title(r),pct(r.WAPE4),bar(r.fill,1,pct(r.fill)),weeks(r.stock_weeks),num(200*r.hit_95)+" / 200"],r===winner?"best":"")).join("");
+  $("buffer").innerHTML=models.map(m=>{
+    const a=get(m,"mean"), b=get(m,"P90");
+    return row([nameOf(m),pct(a.fill),pct(b.fill),points(b.fill-a.fill),weeks(b.stock_weeks-a.stock_weeks),pct(b.coverage)]);
+  }).join("");
+}
+listen(["period","target","gap"],render);
+</script>
+</body>
+</html>
