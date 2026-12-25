@@ -1,0 +1,9 @@
+plan,label,status,premium_usd,delay_usd,score_usd,objective_usd,late_die_weeks,terminal_stock,starts,pulled,bank_k,litho_hours,etch_hours,litho_blocks,etch_blocks,bank_cap_k,cover_pct
+silo,Separate requests,overbooked,41090,4500.0,45590.0,45590.0,231000,15400,15,9,107,138.915,77.7711,0,0,200,0
+cash,Minimum premium,feasible,37785,12725.8,50510.8,37785,576000,2600,13,0,139,122.9325,66.7846,1,1,150,0
+shared,Shared capacity,feasible,41335,7516.8,48851.8,48851.8,388600,2600,13,5,139,122.9325,66.7846,1,1,150,0
+expanded,"Extra reserve, no overtime",conditional,40855,7260.8,48115.8,48115.8,362000,3200,12,5,158,112.91,65.5764,0,0,158,0
+light,5% extra cover,feasible,42875,7180.8,50055.8,50055.8,370600,17000,14,5,135,132.955,67.9928,2,1,150,5
+step,6% extra cover,feasible,46190,7264.8,53454.8,53454.8,374600,38500,15,5,134,145.2,73.4004,4,1,150,6
+buffer,10% extra cover,feasible,47565,7084.8,54649.8,54649.8,364600,48500,15,5,144,145.2,73.4004,4,1,150,10
+no_ot,No overtime,infeasible,,,,,,,,,,,,,,150,

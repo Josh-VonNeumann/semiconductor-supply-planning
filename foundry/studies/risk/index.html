@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yield and cycle risk | Semiconductor supply planning</title>
+<meta name="description" content="Test fixed wafer-start plans on 10,000 paired yield and cycle-time paths. Compare the chance of clearing all three deadlines with the size of the worst shortages.">
+<link rel="stylesheet" href="../study.css">
+</head>
+<body>
+<main>
+<header><span class="cap">02 &nbsp; Foundry recovery &nbsp; / &nbsp; Technical studies</span>
+<nav class="nav"><a href="../../../index.html">Portfolio</a><a href="../../index.html">Supplier review</a><a href="../README.md" data-source="">Code and methods</a></nav></header>
+<nav class="tabs" aria-label="Foundry studies">
+<a id="tabPlan" href="../allocation/index.html">A &nbsp; Shared capacity</a>
+<a href="index.html" aria-current="page">B &nbsp; Yield &amp; cycle risk</a></nav>
+<h1>Will all three products clear on time?</h1>
+<p class="lead">Freeze the W13 release from study A. Replay 10,000 possible outcomes for new lots. One late product counts as a miss, even if the others have stock to spare.</p>
+<div class="choice">
+<label>Supply conditions<select id="environment"></select></label>
+<div class="picks" role="group" aria-label="Release plan"><b class="caption">Plan</b>
+<button data-plan="cash" type="button">Min cash</button><button data-plan="shared" type="button">Shared</button><button data-plan="light" type="button">5%</button><button data-plan="step" type="button">6%</button><button data-plan="buffer" type="button">10%</button></div>
+</div>
+<p class="hint" id="assumption"></p>
+<noscript>Enable JavaScript to compare plans, or read the <a href="risk.csv">simulation table</a>.</noscript>
+<div id="strip" class="strip"></div>
+<div id="decision" class="summary" aria-live="polite" aria-atomic="true" role="status"></div>
+<section class="split">
+<div>
+<h2>Chance of meeting every deadline</h2>
+<div id="compare"></div>
+<p id="bound" class="hint"></p>
+</div>
+<div>
+<h2>Which product misses?</h2>
+<div class="scroll"><table aria-label="Deadline results by product">
+<thead><tr><th>Part</th><th>Gate</th><th>Clear</th><th>Mean gap</th><th>Worst 5%</th></tr></thead>
+<tbody id="products"></tbody></table></div>
+<p class="hint">Gaps use individual die at each product’s deadline. “Worst 5%” averages the 500 largest gaps. Each row has its own tail, so those numbers cannot be added.</p>
+<p id="failure"></p>
+<p class="hint" id="paired"></p>
+</div>
+</section>
+<section class="split">
+<div>
+<h2>How long does the backlog last?</h2>
+<p class="hint">Mean end-of-week backlog, in thousands of die. The early recovery checkpoint is W16. New call-offs can reopen a shortfall.</p>
+<div class="timeline" id="timeline"></div>
+<p class="hint" id="end"></p>
+</div>
+<div>
+<h2>What would the supplier need to change?</h2>
+<p id="suggestion"></p><p class="hint" id="tail"></p>
+<p style="margin-top:16px"><a id="allocation" class="action" href="../allocation/index.html">Review this release →</a></p>
+</div>
+</section>
+<section id="sweep">
+<h2>Where does one extra lot matter?</h2>
+<p>Raise the stock floor at each deadline as a share of new orders. Each bar shows a fresh study A optimization followed by the <b>10% shared shock</b> test. Zero cover uses the shared plan. Select a bar or move the slider.</p>
+<div class="split" style="margin-top:15px">
+<div>
+<div class="row caption"><b>All deadlines met</b><span>Scale 0–100%</span></div>
+<div class="grid-chart" id="grid"></div>
+<div class="row caption"><span>0%</span><span>5%</span><span>10%</span><span>15%</span><span>20%</span></div>
+<label for="cover">Extra cover &nbsp; <output id="gridLabel" for="cover"></output></label>
+<input class="range" id="cover" type="range" min="0" max="20" step="1" value="6">
+</div>
+<div><div class="readout" id="gridReadout" role="status"></div>
+<p class="hint" id="gridNote"></p>
+<p class="hint">At 5% cover P1 can use four starts and its maximum bank. At 6% the stock floor rises to 5,280 die, beyond the 5,000 available. The fifth lot changes service more than the next few reserve purchases.</p>
+</div></div>
+</section>
+<details>
+<summary>Why the arrival ceiling applies even at perfect yield</summary>
+<p>P1 must supply another 88,000 die. After covering the earlier gap, at most 3,000 qualified reserve die are left. Three perfect lots would add only 75,000, so at least four of the five allowed starts must arrive by W20.</p>
+<p>Within each benchmark release week, let q be the chance that one lot finishes in eight weeks. The chance of four or more arrivals in five tries is q⁵ + 5q⁴(1 − q). With a shared delay, compute this expression again for a seven-week window, then mix the two probabilities. With separate delays, mix each lot’s completion probability first. Average across release weeks using the number of starts as weights.</p>
+<p>The marker ignores yield losses and the other two products. It caps the modeled probability under these assumptions. It is neither a service target nor a guarantee.</p>
+</details>
+<details>
+<summary>Check cycle times against later simulated releases</summary>
+<p>The training window contains 4,073 regular starts per product in the benchmark’s 2019–2020 calendar. The check window contains 1,521 per product in January–September 2021. These are simulated completions. The table uses elapsed cycle time, before any added shock.</p>
+<div tabindex="0" class="scroll" role="region" aria-label="Cycle distribution comparison"><table>
+<thead><tr><th>Part</th><th>Days</th><th>Empirical</th><th>Lognormal</th><th>Later share complete</th></tr></thead>
+<tbody id="timing"></tbody></table></div>
+<p>The empirical model keeps release-week patterns and the observed spread of completion weeks. The lognormal comparison matches each route’s mean and standard deviation. Select “Later cohorts” to run the fixed plans with the later distribution and a separate seed.</p>
+</details>
+<details>
+<summary>What is simulated, and what stays fixed?</summary>
+<p>For each path, draw one release week across all three products, then sample cycle times within product and week. Draw each lot’s yield probability from a beta distribution with concentration 140 and means 90%, 92% and 88% for P1, P4 and P9. A binomial draw converts gross die to good die. The added shock probabilities and yield losses are assumptions.</p>
+<p>Regular supply, W15 hold release, pull-ins and qualified reserves remain confirmed. Plans share the same potential outcomes for matching lot slots. Each plan pays its fixed premium plus delay charges on weekly closing backlog through W21. Remaining work in process stays in transit. There is no repricing, emergency reallocation or terminal write-off.</p>
+</details>
+<footer><span>SMT2020 simulation outputs · Assumed yield and stress</span>
+<nav class="nav"><a href="risk.csv">Risk CSV</a><a href="parts.csv">Products</a><a href="profile.csv">Weekly risk</a><a href="grid.csv">Cover sweep</a><a href="../README.md" data-source="">Methods</a></nav></footer>
+</main>
+<script src="data.js"></script>
+<script src="../common.js"></script>
+<script src="risk.js"></script>
+</body></html>

@@ -1,0 +1,4 @@
+part,wafers,steps,litho_visits,litho_minutes,etch_visits,etch_minutes
+P1,25,521,11,734.700,3,324.456
+P4,25,343,9,601.350,1,72.492
+P9,25,384,5,357.600,4,586.698

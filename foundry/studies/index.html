@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Foundry studies | Semiconductor supply planning</title>
+<meta name="description" content="Compare early delivery slots across three products and test yield and cycle risks on a fixed wafer-start plan.">
+<link rel="stylesheet" href="../../extensions/studies.css">
+</head>
+<body>
+<main>
+<header><span class="cap">02 &nbsp; Foundry recovery &nbsp; / &nbsp; Technical studies</span>
+<div class="row"><a href="../../index.html">Portfolio</a><a href="../index.html">← Supplier review</a><a href="https://github.com/Josh-VonNeumann/semiconductor-supply-planning/tree/main/foundry/studies">Code and methods</a></div></header>
+<h1>What can one foundry commit to?</h1>
+<p class="intro">Start with the 207,000-die gap from the supplier review. Add two competing products and later orders. Allocate a single W13 release, then see which commitments survive when yields and completion dates vary.</p>
+<nav class="all" aria-label="Foundry studies">
+<a class="tile" href="allocation/index.html"><span class="letter">A</span>
+<div><h2>Shared capacity</h2><p>Allocate whole wafer lots, tested reserve stock and overtime across lithography and dry etch. Try removing overtime.</p></div>
+<div class="example"><b>9 requests · 5 slots</b><p>The shared plan brings three P4 lots and two P1 lots forward. P9 keeps its original date.</p></div><span class="arrow" aria-hidden="true">→</span></a>
+<a class="tile" href="risk/index.html"><span class="letter">B</span>
+<div><h2>Yield and cycle risk</h2><p>Compare five fixed releases on paired paths. Switch between a shared disruption and independent events with the same per-lot probability.</p></div>
+<div class="example"><b>65.20% → 81.15% all clear</b><p>Moving the cover floor from 5% to 6% forces a fifth P1 lot in the 10% shared shock experiment.</p></div><span class="arrow" aria-hidden="true">→</span></a>
+</nav>
+<div class="hubfoot"><strong>Scope.</strong> The <a href="https://p2schedgen.fernuni-hagen.de/downloads/simulation">SMT2020 testbed</a> supplies route times and simulated lot completions. Customer orders, yield, prices, capacity limits and disruptions are assumptions. This expanded case uses product-specific cycles and a confirmed W15 hold release, so its costs cannot be compared directly to the single-product brief.</div>
+<footer><span>Benchmark simulation · Illustrative decisions</span><div class="row"><a href="https://doi.org/10.1109/TSM.2020.3001933">Testbed paper</a><a href="../../inventory/index.html">01 Inventory</a><a href="../index.html">02 Foundry recovery</a></div></footer>
+</main>
+</body>
+</html>

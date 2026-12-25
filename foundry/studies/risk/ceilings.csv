@@ -1,0 +1,8 @@
+environment,label,ceiling_pct
+reference,No added shock,91.00498
+joint,Shared shock · 10%,84.79486
+severe,Shared shock · 25%,75.47969
+independent,Separate shocks · 10%,86.48547
+cycle,Cycle shock only · 10%,84.79486
+yield,Yield shock only · 10%,91.00498
+later,Later cohorts · 10%,84.44541

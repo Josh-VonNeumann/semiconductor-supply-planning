@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shared foundry capacity | Semiconductor supply planning</title>
+<meta name="description" content="Allocate wafer lots, reserve die and five early delivery slots across three products. Check lithography, dry etch and weekly service limits.">
+<link rel="stylesheet" href="../study.css">
+</head>
+<body>
+<main>
+<header><span class="cap">02 &nbsp; Foundry recovery &nbsp; / &nbsp; Technical studies</span>
+<nav class="nav"><a href="../../../index.html">Portfolio</a><a href="../../index.html">Supplier review</a><a href="../README.md" data-source="">Code and methods</a></nav></header>
+<nav class="tabs" aria-label="Foundry studies">
+<a href="index.html" aria-current="page">A &nbsp; Shared capacity</a>
+<a id="tabRisk" href="../risk/index.html">B &nbsp; Yield &amp; cycle risk</a></nav>
+<h1>Who gets the five pull-ins?</h1>
+<p class="lead">Three products share one foundry. At the end of W12, decide which W15 lots to move into W13, which tested die to release and how many new lots to start for later orders.</p>
+<div class="choice">
+<label>Capacity plan<select id="plan"></select></label>
+<span class="flag" id="badge"></span>
+</div>
+<noscript>Enable JavaScript to switch plans, or read the <a href="plans.csv">results table</a>.</noscript>
+<div role="status" aria-live="polite" aria-atomic="true" class="summary" id="decision"></div>
+<div id="strip" class="strip"></div>
+<div id="feasible">
+<section class="split">
+<div>
+<h2>What to ask the supplier for</h2>
+<div class="scroll"><table aria-label="Actions by product"><thead><tr><th>Part</th><th>Pull-ins</th><th>Reserve die</th><th>Starts</th><th>Due by</th></tr></thead>
+<tbody id="actions"></tbody><tfoot id="totals"></tfoot></table></div>
+<p class="hint">Each start is a 25-wafer lot. The bank releases tested die in W14. “Due by” is the final clearance deadline for new orders. Earlier commitments must clear by W16.</p>
+<p class="hint" id="supply"></p>
+</div>
+<div><div class="row"><h2>Use of shared capacity</h2><div class="key" id="key"></div></div>
+<div id="loads"></div>
+<p class="hint" id="hours"></p></div>
+</section>
+<section class="split">
+<div><h2>Backlog at each weekly close</h2>
+<p class="hint">Thousands of die, rounded. Sum of shortfalls across products. Positive stock stays with its own product.</p>
+<div class="timeline" id="timeline"></div></div>
+<div><h2>What changes the decision?</h2>
+<p id="takeaway"></p><p id="trade" class="hint"></p>
+<div class="row" style="margin-top:14px"><a id="risk" class="action" href="../risk/index.html">Stress-test this plan →</a></div>
+</div>
+</section>
+<details>
+<summary>Trace receipts, shipments and backlog by product</summary>
+<label>Product <select id="part"><option>P1</option><option>P4</option><option>P9</option></select></label>
+<div class="scroll" tabindex="0" role="region" aria-label="Weekly product ledger"><table>
+<thead><tr><th>Week</th><th>Open net</th><th>New due</th><th>Receipts</th><th>Shipped</th><th>Stock</th><th>Backlog</th></tr></thead>
+<tbody id="ledger"></tbody></table></div>
+<p class="hint">Negative opening net means prior backlog. Moving a W15 lot to W13 leaves the same amount out of W15. W16 and the final clearance week are highlighted.</p>
+</details>
+</div>
+<div hidden id="infeasible">
+<section class="split">
+<div><h2>Option 1 · Keep the current bank</h2><p>Buy one eight-hour block each for lithography and dry etch. A single block on either tool still leaves an impossible mix of whole lots.</p>
+<p><button type="button" id="buy">Review shared plan →</button></p></div>
+<div><h2>Option 2 · Keep regular hours</h2><p>Confirm 107,000 P1, 32,000 P4 and 19,000 P9 qualified die. That needs an extra 8,000 die of release authority at unchanged rates.</p>
+<p><button type="button" id="add">Review expanded bank →</button></p></div>
+</section><p class="hint">An independent check enumerates all 336 start combinations. At the original bank limit, no mix that fits regular hours can cover all three deadlines.</p></div>
+<details>
+<summary>How the 207,000-die gap becomes a three-product decision</summary>
+<p>P1 inherits the original gap. Assume its five held lots deliver 100,000 die in W15. Normal P1 receipts and obligations offset at 900,000 a week. P4 and P9 have W13 orders covered by W15 receipts. Advancing existing lots helps the early backlog but creates no extra output.</p>
+<p>The additional P1 call-offs are 44,000 in each of W18 and W19. P4 needs 105,000 in W17. P9 needs 60,000 in W17 and 64,000 in W18. A new W13 start delivers at the end of W19, W17 or W18 respectively, using each route’s mean cycle rounded up to weeks.</p>
+<p>The planner prices premiums and accumulated weekly backlog. At W16 all three balances must be nonnegative. Later orders can reopen a gap, with no backlog allowed from the product deadline through W21. Extra cover is a percentage of each product’s new call-offs, required as spare stock at that deadline.</p>
+</details>
+<details>
+<summary>Where the two tool loads come from</summary>
+<div class="scroll" tabindex="0" role="region" aria-label="Tool load calculations"><table><thead><tr><th>Part</th><th>Route steps</th><th>Litho visits</th><th>h / lot</th><th>Etch visits</th><th>h / lot</th></tr></thead><tbody id="source"></tbody></table></div>
+<p>SMT2020 gives nominal minutes per wafer on Litho_FE_92 and per lot on DE_FE_51. Sum every visit, multiplying only per-wafer time by 25. The budgets cover whole routes for this cohort. Actual visits span multiple weeks. This rough capacity check omits setup, rework and detailed tool sequencing.</p>
+</details>
+<footer><span>SMT2020 simulation routes · Assumed commercial terms</span>
+<nav class="nav"><a href="plans.csv">Plan CSV</a><a href="actions.csv">Actions</a><a href="ledger.csv">Weekly ledger</a><a href="../README.md" data-source="">Assumptions</a></nav></footer>
+</main>
+<script src="data.js"></script>
+<script src="../common.js"></script>
+<script src="allocation.js"></script>
+</body></html>
