@@ -1,0 +1,234 @@
+/* Shared typography, tables and decision controls for all case and study screens. */
+body{--ui-width:1160px;--ink:var(--ui-ink);--muted:var(--ui-sub);--rule:var(--ui-rule);--teal:var(--ui-accent);
+ --mint:var(--ui-soft);--blue:#6587b2;--amber:#be7229;--ochre:#925209;--warm:#fff2dd}
+main#content{padding:28px 0 42px}
+main h1,main h2,main h3{margin:0;line-height:1.21;letter-spacing:-.03em;font-weight:600}
+main h1{font-size:clamp(29px,3vw,39px);font-weight:570;letter-spacing:-.045em}
+main h2{font-size:21px}
+main h3{font-size:17px}
+main p{margin:6px 0}
+main p b,main strong{font-weight:600}
+.page-heading{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px 16px;margin-bottom:22px;align-items:end}
+.page-heading .lead{font-size:16px;color:var(--ui-sub);line-height:1.48;margin:0;grid-column:1/-1;max-width:94ch}
+.page-meta,.kicker{font:500 11.5px/1.5 var(--ui-mono);letter-spacing:.065em;color:var(--ui-accent);text-transform:uppercase}
+.page-meta{margin-bottom:7px}
+.page-heading .ui-viewtools{padding-bottom:3px}
+main .row,main footer,main footer .nav{display:flex;gap:12px 18px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+main .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));gap:14px;margin:15px 0 19px}
+main label{display:block;min-width:0;font-size:13px;font-weight:550;color:var(--ui-sub)}
+main select{border:1px solid #b9c5d4;background-color:white;color:var(--ui-ink);border-radius:6px;font-weight:500;font-size:14px;width:100%;display:block;margin-top:6px;min-height:42px;padding:8px 32px 8px 11px;text-overflow:ellipsis;appearance:none;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 20 20'%3E%3Cpath d='M5 8l5 5 5-5' stroke='%23385270' stroke-width='1.8' stroke-linecap='round' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:center right 11px}
+main select:hover{border-color:var(--ui-accent)}
+main select:focus-visible{outline-offset:1px}
+main select:disabled{color:var(--ui-muted)}
+main .metrics,main .strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:18px 0;border-block:1px solid var(--ui-rule)}
+.metrics div,.strip div{padding:0 20px}
+.metrics div:first-child,.strip div:first-child{padding-left:0}
+.metrics div+div,.strip div+div{border-left:1px solid var(--ui-rule)}
+body[data-page="inventory"] .metrics,body[data-page="foundry"] .metrics,main .strip{grid-template-columns:repeat(4,minmax(0,1fr))}
+main :is(.metrics,.strip) small{font-weight:500;font-size:13px;color:var(--ui-sub);display:block}
+main :is(.metrics,.strip) b{font-weight:550;letter-spacing:-.04em;font-size:clamp(24px,2.25vw,31px);display:block;line-height:1.2;margin-top:3px}
+main :is(.metrics,.strip) div:first-child b{color:var(--ui-accent)}
+main :is(.metrics,.strip) span{display:block;font-size:13px;color:var(--ui-sub);margin-top:4px}
+main :is(.finding,#verdict,.summary){background:var(--ui-soft);color:var(--ui-ink);padding:13px 17px;font-size:14px;margin:13px 0 0;border-radius:5px;line-height:1.5}
+main .warn{color:var(--ochre);font-weight:600}
+main .finding.warn,main .summary.warn{background:var(--warm);font-weight:400;color:#663903}
+main section{margin-top:26px;padding-top:23px;border-top:1px solid var(--ui-rule)}
+main .finding+section,main [aria-live]+section,main #feasible>section:first-child,main .strip+section,main #infeasible>section:first-child{margin-top:24px;border:0;padding-top:0}
+main .split{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+main .split>*{min-width:0}
+main .note,main .hint,main .meta,main footer{color:var(--ui-sub);font-size:13.5px;line-height:1.5}
+main .meta{font-size:13px}
+main .note,main .hint{margin:9px 0}
+main .hint:last-child,main .note:last-child{margin-bottom:0}
+main section>p:not(.hint,.note),main section>div>p:not(.hint,.note){max-width:94ch}
+main .scroll{overflow:auto;max-width:100%}
+main .scroll.ui-wide:not(.ui-at-end){box-shadow:inset -12px 0 10px -14px #48648066}
+main .scroll.ui-wide table{padding-right:5px}
+.ui-scroll-help{display:none}
+@media screen{
+ .ui-wide+.ui-scroll-help{display:block;color:var(--ui-sub);font-size:12px;text-align:right;margin-top:4px}
+ .ui-wide+.ui-scroll-help::after{content:"  →";color:var(--ui-accent)}
+ .ui-wide.ui-at-end+.ui-scroll-help::after{content:"  ←"}
+}
+main table{width:100%;font-size:14px;border-collapse:collapse;margin:13px 0 3px;white-space:nowrap;line-height:1.4}
+main td,main th{text-align:right;border-bottom:1px solid #e3e9f0;padding:10px 11px}
+main th{font-weight:550;font-size:12.5px;background:#f2f5f9;color:#435570}
+main td:first-child,main th:first-child{text-align:left}
+main :is(tr.active,tr.selected,tr.best,tr.on) td{background:var(--ui-soft);color:var(--ui-accent);font-weight:600}
+main tr.extra td,main td.late{background:#fff3e0;color:#884906;font-weight:600}
+main td.on{color:var(--ui-accent)}
+main td:first-child{background:#fff}
+main .ui-wide tr>:first-child{position:sticky;left:0;z-index:1;box-shadow:1px 0 var(--ui-rule)}
+main details{margin-top:12px;font-size:14px;color:var(--ui-sub)}
+main summary{color:var(--ui-accent);font-weight:550;line-height:1.5;padding-block:6px}
+main summary:hover{text-decoration:underline}
+main details[open] summary{margin-bottom:5px}
+main details p{max-width:100ch}
+main footer{border-top:1px solid var(--ui-rule);margin-top:25px;padding:16px 0}
+main footer a{font-weight:500}
+main .ui-end{margin-top:10px;padding-top:20px}
+main .print{display:none}
+[hidden]{display:none!important}
+
+/* Inventory planning */
+[data-page="inventory"] .controls{grid-template-columns:1.08fr 1fr 1.08fr 1.35fr}
+#week{width:135px;margin-top:0}
+.chart{width:29%}
+.plot{background:repeating-linear-gradient(90deg,#d6e0ed 0 1px,transparent 1px 25%);height:22px;position:relative;border-right:1px solid #d4dfe9;min-width:155px}
+.band,.mean,.line{position:absolute}
+.line{height:135%;top:-17%;left:75%;border-left:2px dashed #b56814}
+.band{height:7px;top:8px;background:#93b8ec;border-radius:3px}
+.mean{width:12px;height:12px;top:5px;background:var(--ui-blue);border:2px solid #fff;border-radius:50%;transform:translateX(-50%)}
+.axes{display:flex;justify-content:space-between;font-weight:500}
+.callout{display:grid;grid-template-columns:1fr 1fr;gap:26px;padding:17px 19px;border-radius:6px;background:var(--ui-dim);margin-top:16px;font-size:14px}
+.callout p{margin-bottom:0}
+
+/* Supplier review */
+.fab-compare{grid-template-columns:minmax(0,.92fr) minmax(520px,1.08fr)!important}
+.fab-compare td,.fab-compare th{padding:7px 8px;font-size:13px}
+.fab-compare th{font-size:12px}
+.fab-compare table{margin-top:11px}
+#comparison tr:has(.pick-action){cursor:pointer}
+#comparison tr:has(.pick-action):hover td{background:var(--ui-soft)}
+.pick-action{border:0;padding:0;background:none;color:var(--ui-accent);font-weight:550;text-align:left;text-decoration:underline;text-decoration-color:#91bbb2;text-underline-offset:3px}
+#when.miss{color:var(--ochre)}
+.plot-labels{display:flex;align-items:center;gap:18px;margin:14px 0 8px;flex-wrap:wrap;font-size:13px;color:var(--ui-sub)}
+.plot-labels span{display:flex;align-items:center;gap:7px}
+.plot-labels i{width:22px;border-bottom:3px solid var(--ui-accent)}
+.plot-labels span+span i{border-bottom:2px dashed #6a7b96}
+.plot-labels span:last-child{margin-left:auto}
+#backlog-chart svg{width:100%;display:block;min-height:175px}
+#backlog-chart text{font:500 10.5px var(--ui-mono);fill:var(--ui-sub)}
+#backlog-chart .target-text{fill:#95601a}
+.flow{display:flex;overflow:hidden;height:12px;border-radius:3px;margin:15px 0 9px}
+.swatch{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:7px}
+.fab-why p,.ops-note .split{font-size:14px}
+.fab-why h2,.ops-note h2{margin-bottom:10px}
+.ops-note .split{padding:0;margin:0;border:0}
+.message{padding:13px 18px;border-radius:5px;background:var(--ui-dim)}
+main .ops-note{margin-top:22px;padding-top:13px;border-top:1px solid var(--ui-rule)}
+/* Technical study directories */
+.all{display:block;margin:30px 0 24px}
+.tile{display:grid;grid-template-columns:42px minmax(0,1.3fr) minmax(0,1fr) 22px;gap:26px;align-items:center;padding:25px 10px;text-decoration:none;color:inherit;border-top:1px solid var(--ui-rule)}
+.tile:last-child{border-bottom:1px solid var(--ui-rule)}
+.tile p{color:var(--ui-sub);margin:6px 0 0;font-size:14px}
+.tile b{font-size:21px;line-height:1.2;color:var(--ui-accent);font-weight:550;letter-spacing:-.02em}
+.tile:hover{background:#f8fafc;color:var(--ui-accent)}
+.tile .letter{width:42px;height:42px;background:var(--ui-soft);color:var(--ui-accent);border-radius:6px;display:grid;place-items:center;font:500 16px var(--ui-mono)}
+.tile .arrow{font-size:21px;color:var(--ui-accent)}
+.tile .example{border-left:1px solid var(--ui-rule);padding-left:24px}
+.hubfoot{background:var(--ui-dim);padding:14px 18px;font-size:14px;border-radius:6px}
+@media(max-width:1100px){
+ main td,main th{padding-inline:8px}
+ .fab-compare{grid-template-columns:minmax(0,1fr) minmax(470px,1.12fr)!important}
+ main .split{gap:22px}
+ [data-page="inventory"] .controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+ main .metrics div,main .strip div{padding-right:12px}
+ main :is(.metrics,.strip) div+div{padding-left:15px}
+}
+@media(max-width:960px){
+ main .controls{gap:12px}
+ main .split{grid-template-columns:1fr!important}
+ main .page-heading .lead{max-width:none}
+ .tile{gap:18px}
+ main .strip{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:15px}
+ main .strip div:nth-child(3){border:0;padding-left:0}
+}
+@media(max-width:800px){
+ .ui-global{display:none}
+ main#content{padding-top:21px}
+ .page-heading{grid-template-columns:1fr;gap:8px;margin-bottom:16px}
+ .page-heading .lead{grid-row:2;font-size:15px}
+ .page-meta{display:none}
+ .page-heading .ui-viewtools{padding:0;margin-top:3px}
+ main .ui-viewtools button{min-height:35px}
+ main .metrics{gap:0}
+ main :is(.metrics,.strip) b{font-size:23px}
+ main :is(.metrics,.strip) span{font-size:12px}
+ main .callout{grid-template-columns:1fr;gap:15px}
+ main h2,.tile h2{font-size:19px}
+ main .controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+ main .controls label:last-child:nth-child(odd){grid-column:1/-1}
+ .tile{grid-template-columns:32px minmax(0,1fr) 20px;gap:10px 16px;padding:19px 3px}
+ .tile .letter{width:32px;height:32px;font-size:14px}
+ .tile .example{grid-column:2;padding:0;border:0}
+ .tile .arrow{grid-column:3;grid-row:1}
+ .tile b{font-size:18px}
+ main .note,main .hint,main .meta,main footer{font-size:13px}
+ main .ui-copy-status:not(:empty){right:auto;left:0}
+}
+@media(max-width:705px){
+ body[data-page="inventory"] .metrics,body[data-page="foundry"] .metrics{
+ grid-template-columns:1fr 1fr;row-gap:16px}
+ main :is(.metrics,.strip) div:nth-child(3){padding-left:0;border:0}
+ main .metrics:has(>div:last-child:nth-child(3)){grid-template-columns:1fr 1fr;row-gap:12px}
+ main .metrics:has(>div:last-child:nth-child(3)) div:first-child{grid-column:1/-1;border-bottom:1px solid var(--ui-rule);padding-bottom:12px}
+ main .metrics:has(>div:last-child:nth-child(3)) div:nth-child(2){border:0;padding:0 10px 0 0}
+ main .metrics:has(>div:last-child:nth-child(3)) div:nth-child(3){border-left:1px solid var(--ui-rule);padding:0 0 0 12px}
+ .fab-compare td,.fab-compare th{padding-block:9px}
+ main .controls{grid-template-columns:1fr}
+ main select{font-size:15px}
+ .fab-compare{grid-template-columns:1fr!important}
+}
+@media(max-width:520px){
+ main#content{padding-top:19px}
+ main h1{font-size:27px}
+ main .row{gap:7px 14px}
+ .ui-viewtools button{font-size:13px}
+ [data-page="inventory"] .controls{grid-template-columns:1fr}
+ main .controls{gap:10px}
+ main .metrics,main .strip{padding:15px 0}
+ main :is(.metrics,.strip) b{font-size:22px}
+ main :is(.metrics,.strip) b,.ui-item-text{overflow-wrap:anywhere}
+ main :is(.metrics,.strip) small{font-size:12px}
+ main .strip div:nth-child(even),main .metrics div:nth-child(even){padding-right:0}
+ main :is(.finding,#verdict,.summary){font-size:14px;padding:11px 14px}
+ main td,main th{font-size:13px;padding:8px 7px}
+ main th{font-size:12px}
+ main section{margin-top:20px;padding-top:19px}
+ .plot-labels{gap:10px;font-size:12px}
+ .plot-labels span:last-child{margin-left:0}
+ .ui-crumb{font-size:13px}
+}
+@media(min-width:374px) and (max-width:520px){
+ [data-page="inventory"] .controls{grid-template-columns:1fr 1fr;gap:12px}
+ [data-page="inventory"] .controls select{font-size:13px;padding-left:7px;padding-right:24px;background-position:center right 7px}
+}
+@page{size:A4 portrait;margin:10mm}
+@media print{
+ *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ body{font-size:12px}
+ main#content{padding:0}
+ main .print{display:block}
+ main .scroll{overflow:visible}
+ main .ui-wide tr>:first-child{position:static;box-shadow:none}
+ main .note,main .hint,main .meta{font-size:11px}
+ main details,main footer,.ui-viewtools,.ui-crumb{display:none}
+ main .controls,[data-page="inventory"] .controls{grid-template-columns:repeat(4,minmax(0,1fr));margin:9px 0}
+ main .case-choices{grid-template-columns:1.3fr 1fr}
+ main select{min-height:0;padding:0;background:none;border:none;font-size:12px}
+ .page-heading{display:block;margin-bottom:7px}
+ .page-heading .lead{font-size:14px}
+ main .metrics,main .strip{padding:8px 0;row-gap:5px}
+ main .metrics b,main .strip b{font-size:20px}
+ main .metrics span,main .strip span{font-size:10px}
+ main .metrics small,main .strip small{font-size:11px}
+ main td,main th,.fab-compare td,.fab-compare th{font-size:11px;padding:4px 6px}
+ main h1{font-size:26px}
+ main h2{font-size:16px}
+ main table{margin-top:6px}
+ main section,main .finding+section,main [aria-live]+section{padding-top:8px;margin-top:8px;break-inside:avoid}
+ main .split{grid-template-columns:1fr 1fr!important;gap:16px}
+ main section.fab-compare{grid-template-columns:.88fr 1.12fr!important}
+ main .note,main p{margin:4px 0}
+ .page-meta{display:block}
+ body[data-page="inventory"] main,body[data-page="foundry"] main{zoom:.83}
+ main .callout{grid-template-columns:1fr 1fr;font-size:12px;margin-top:9px;padding:10px}
+ main :is(.finding,#verdict,.summary){font-size:12px;padding:7px 10px}
+ main .fab-why p{font-size:12px}
+ .plot-labels{font-size:10px}
+ #backlog-chart svg{min-height:135px}
+ .plot{min-width:110px}
+ .page-heading .ui-viewtools{display:none}
+}

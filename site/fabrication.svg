@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 330" fill="none">
+<defs>
+  <radialGradient id="light">
+    <stop stop-color="#07958d" stop-opacity=".34"/><stop offset="1" stop-color="#07958d" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="rim">
+    <stop stop-color="#23827e"/><stop offset=".16" stop-color="#58c5b8"/><stop offset=".28" stop-color="#174e56"/><stop offset=".48" stop-color="#0d3f49"/><stop offset=".6" stop-color="#6be9cf"/><stop offset=".85" stop-color="#24837e"/><stop offset="1" stop-color="#11565a"/>
+  </linearGradient>
+  <linearGradient id="silicon" x2=".85" y2=".6">
+    <stop stop-color="#0a424c"/><stop offset=".3" stop-color="#138284"/><stop offset=".55" stop-color="#27aca1"/><stop offset=".73" stop-color="#0e5f67"/><stop offset="1" stop-color="#0b3a46"/>
+  </linearGradient>
+  <linearGradient id="sheen" x1=".03" y1=".4" x2=".94" y2=".7">
+    <stop stop-color="#0c3440" stop-opacity="0"/><stop offset=".44" stop-color="#99ffed" stop-opacity=".01"/><stop offset=".73" stop-color="#80f7dd" stop-opacity=".53"/><stop offset=".92" stop-color="#5aeada" stop-opacity="0"/>
+  </linearGradient>
+  <pattern id="circuit" width="23" height="23" patternUnits="userSpaceOnUse">
+    <rect x=".35" y=".35" width="22.3" height="22.3" rx=".6" stroke="#adfff0" stroke-width=".75"/>
+    <rect x="2" y="2" width="19" height="19" rx=".3" fill="#083b49" fill-opacity=".61" stroke="#188789" stroke-width=".6"/>
+    <path d="M4 4h7v7H4zM13 4h6v13h-6zM4 13h7v6H4z" fill="#096c73" fill-opacity=".38" stroke="#8cfbe6" stroke-opacity=".46" stroke-width=".65"/>
+    <path d="M2.5 6h2M2.5 9h2M14 2v2m3-2v2M9 19v2m-3-2v2" stroke="#a3f7e4" stroke-opacity=".76" stroke-width=".65"/>
+  </pattern>
+  <pattern id="lattice" width="41.57" height="24" patternUnits="userSpaceOnUse"><path d="m0 0 41.57 24M0 24 41.57 0" stroke="#77c3bb" stroke-width=".6" opacity=".36"/></pattern>
+  <clipPath id="clip"><circle r="139"/></clipPath>
+  <g id="layer">
+    <path d="M-141 0a141 75 0 0 0 282 0v7a141 75 0 0 1-282 0Z" fill="url(#rim)" stroke="#59cdb9" stroke-width=".7"/>
+    <ellipse rx="141" ry="75" fill="#0f525b" stroke="#9bffe7" stroke-width="1.25"/>
+  </g>
+  <g id="chip">
+    <path d="M0 0 25 14 0 28-25 14Z" fill="#bbfff0" stroke="#dbfff8"/>
+    <path d="M-25 14 0 28v7L-25 21Z" fill="#3ac4ab" stroke="#9bffe8"/>
+    <path d="M0 28 25 14v7L0 35Z" fill="#167d7d" stroke="#9bffe8"/>
+    <path d="M-17 14 0 4 17 14 0 24Z" fill="#34af9e" stroke="#129585" stroke-width=".7"/>
+    <path d="M-11 14 0 8 11 14 0 20Z" fill="#77f6db" stroke="#e4fff9" stroke-width=".6"/>
+    <path d="m-10 8 3 2m1-5 4 3m9-2-3 3m7 0-3 2m2 9-3-2m-14 4 4-3" stroke="#268773"/>
+  </g>
+</defs>
+<circle cx="217" cy="167" r="181" fill="url(#light)"/>
+<ellipse cx="226" cy="197" rx="178" ry="106" fill="url(#lattice)" opacity=".7"/>
+<g transform="translate(218 202)">
+  <ellipse rx="159" ry="86" stroke="#4aa79f" stroke-dasharray="4 5" stroke-opacity=".62"/>
+  <ellipse rx="148" ry="79" fill="#031d24" fill-opacity=".6" stroke="#488b8b" stroke-width=".7"/>
+  <use href="#layer" opacity=".75" y="-5"/>
+  <ellipse rx="139" ry="74" cy="-5" fill="#093340" stroke="#80d8c8"/>
+  <use href="#layer" y="-23"/>
+  <ellipse rx="139" ry="74" cy="-23" fill="#12555e" stroke="#124854"/>
+  <path d="M-139-23v-31M139-23v-31M0 52V16" stroke="#7ce6cf" stroke-dasharray="2 4" opacity=".65"/>
+</g>
+<g transform="translate(218 143)">
+  <use href="#layer"/>
+  <g transform="scale(1 .532)" clip-path="url(#clip)">
+    <circle r="139" fill="url(#silicon)"/>
+    <g transform="rotate(38)">
+      <path d="M0 0h23v23H0zM0 23h23v23H0zM23 23h23v23H23zM-69-23h23V0h-23zM-69 0h23v23h-23zM69 0h23v23H69zM23-69h23v23H23zM-23-92H0v23h-23z" fill="#aaffdf"/>
+      <rect x="-200" y="-200" width="400" height="400" fill="url(#circuit)"/>
+      <path d="M0 0h23v23H0zM23 23h23v23H23zM-69 0h23v23h-23zM69 0h23v23H69zM23-69h23v23H23zM-23-92H0v23h-23z" fill="#c7ffe9" fill-opacity=".74"/>
+      <path d="M-70 70h23v23h-23zM-92-69h23v23h-23zM69-69h23v23H69zM23 69h23v23H23z" fill="#68eec6" fill-opacity=".85"/>
+    </g>
+    <circle r="139" fill="url(#sheen)"/>
+    <circle r="137" stroke="#aefded" stroke-width=".98"/>
+  </g>
+  <path d="M-10 75c5-8 15-8 20 0v7h-20Z" fill="#0d3a42"/>
+  <path d="M-10 75q10-13 20 0" stroke="#9fffe9"/>
+</g>
+<path d="M220 115V54M269 116V44M245 131V72" stroke="#a2f9e6" stroke-dasharray="2 4" opacity=".85"/>
+<use href="#chip" x="245" y="35"/>
+<path d="M74 94H46m14-14v28M331 266h27m-13-14v28M174 297h12m-6-6v12" stroke="#6eb2ac" stroke-width=".9"/>
+<path d="M86 135 50 155v28m267 26 45-25v-25" stroke="#8ee5cd" opacity=".63"/>
+<circle cx="50" cy="183" r="2.3" fill="#88f3d6"/><circle cx="362" cy="159" r="2.3" fill="#88f3d6"/>
+</svg>

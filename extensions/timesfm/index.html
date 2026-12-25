@@ -3,29 +3,65 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Does pretraining help with eight weeks of orders? | Inventory studies</title>
+<title>TimesFM benchmark | Semiconductor supply planning</title>
+<meta name="description" content="Can a pretrained model beat simple forecasts with eight weeks of orders? Compare four-week demand errors from TimesFM 2.5 and conventional methods, then check inventory performance on longer histories.">
+<!-- site-assets -->
+<link rel="icon" type="image/svg+xml" href="../../site/mark.svg">
+<link rel="stylesheet" href="../../site/base.css">
+<link rel="stylesheet" href="../../site/analysis.css">
+<!-- /site-assets -->
 <link rel="stylesheet" href="../studies.css">
 </head>
-<body>
-<main>
-<header><span class="cap">01 &nbsp; Inventory &nbsp; / &nbsp; Technical studies</span>
-<div class="row"><a href="../../inventory/index.html">← Inventory dashboard</a><a href="../index.html">All studies</a><a href="https://github.com/Josh-VonNeumann/semiconductor-supply-planning/tree/main/extensions/timesfm">Code and methods</a></div></header>
-<nav class="tabs" aria-label="Inventory studies">
-<a href="../statistical/index.html">A &nbsp; Statistical forecasting</a>
-<a href="../timesfm/index.html" aria-current="page">B &nbsp; TimesFM</a>
-<a href="../launch/index.html">C &nbsp; New products</a>
-</nav>
-<h1>Does pretraining help with eight weeks of orders?</h1>
-<p class="intro">Compare Google TimesFM 2.5 with simple baselines on four-week demand totals. The model runs locally without fine-tuning. The charts use saved results.</p>
+<body data-page="timesfm" data-share="extensions/timesfm/" class="ui-inventory">
+<!-- site-nav -->
+<a href="#content" class="ui-skip">Skip to content</a>
+<header class="ui-top">
+<div class="ui-frame ui-bar">
+<a class="ui-brand" href="../../index.html"><img alt="" width="30" height="30" src="../../site/mark.svg">Supply chain analytics</a>
+<nav aria-label="Portfolio" class="ui-global"><a class="ui-section" href="../../index.html">Overview</a><a class="ui-section is-section" href="../../inventory/index.html">Inventory planning</a><a class="ui-section" href="../../foundry/index.html">Foundry recovery</a></nav>
+<div class="ui-tools">
+<a class="ui-brief" href="../../Semiconductor-Supply-Planning.pdf"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v5h5M9 12h6m-6 4h5"/></svg>PDF brief</a><a href="https://github.com/Josh-VonNeumann/semiconductor-supply-planning" class="ui-code">GitHub <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<button type="button" data-directory aria-haspopup="dialog" class="ui-browse"
+ aria-keyshortcuts="Control+k Meta+k" title="All pages (Ctrl / ⌘ + K)"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>All pages</span></button>
+</div></div>
+
+<div class="ui-sub">
+<nav class="ui-frame ui-tabs" aria-label="Inventory planning"><a class="ui-main-tab" href="../../inventory/index.html"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 20V4m0 16h16M8 16v-4m5 4V5m5 11V8"/></svg>Main case</a><a class="ui-study-label" href="../index.html"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>Technical studies</a><a class="ui-study-tab" href="../statistical/index.html" data-to="statistical"><span>A</span> Forecasting</a><a class="ui-study-tab" href="index.html" aria-current="page" data-to="timesfm"><span>B</span> TimesFM</a><a class="ui-study-tab" href="../launch/index.html" data-to="launch"><span>C</span> New products</a></nav>
+<div class="ui-frame ui-crumb"><a class="" href="../../inventory/index.html">Inventory planning</a><span aria-hidden="true">/</span>
+<button type="button" data-directory aria-haspopup="dialog">TimesFM<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+</div>
+</header>
+
+<dialog class="ui-directory" aria-labelledby="ui-directory-title">
+<div class="ui-dir-head"><h2 id="ui-directory-title">All pages</h2>
+<button type="button" class="ui-close" aria-label="Close menu" autofocus><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+<a class="ui-dir-overview" href="../../index.html"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Portfolio overview</a>
+<div class="ui-dir-cols"><div class="ui-dir-group ui-inventory"><a class="ui-dir-main" href="../../inventory/index.html">Inventory planning<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="ui-dir-hub" href="../index.html">Technical studies<span>Compare all 3 <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a><a class="ui-item ui-inventory" href="../statistical/index.html" data-to="statistical"><span class="ui-letter">A</span><span class="ui-item-text"><b>Forecasting &amp; safety stock</b></span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="ui-item ui-inventory" href="index.html" aria-current="page" data-to="timesfm"><span class="ui-letter">B</span><span class="ui-item-text"><b>TimesFM benchmark</b></span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="ui-item ui-inventory" href="../launch/index.html" data-to="launch"><span class="ui-letter">C</span><span class="ui-item-text"><b>New product launches</b></span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div><div class="ui-dir-group ui-foundry"><a class="ui-dir-main" href="../../foundry/index.html">Foundry recovery<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="ui-dir-hub" href="../../foundry/studies/index.html">Technical studies<span>Compare both <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a><a class="ui-item ui-foundry" href="../../foundry/studies/allocation/index.html" data-to="allocation"><span class="ui-letter">A</span><span class="ui-item-text"><b>Shared capacity allocation</b></span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="ui-item ui-foundry" href="../../foundry/studies/risk/index.html" data-to="risk"><span class="ui-letter">B</span><span class="ui-item-text"><b>Yield &amp; cycle time risk</b></span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div></div>
+<div class="ui-dir-end"><a class="" href="../../Semiconductor-Supply-Planning.pdf"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v5h5M9 12h6m-6 4h5"/></svg>Two-page brief</a>
+<a href="https://github.com/Josh-VonNeumann/semiconductor-supply-planning">GitHub <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+</dialog>
+<script src="../../site/interactions.js" defer></script>
+<!-- /site-nav -->
+<main id="content">
+<div class="page-heading">
+<div><div class="page-meta">Study 01B   ·   Short history</div><h1>TimesFM benchmark</h1></div>
+<!-- view-tools -->
+<div class="ui-viewtools">
+<button type="button" data-reset disabled><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></svg>Reset</button>
+<button type="button" data-copy><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 .1l3-3a5 5 0 0 0-7-7l-2 2m3 6a5 5 0 0 0-7 0l-3 3a5 5 0 1 0 7 7l2-2"/></svg>Copy view</button>
+<span class="ui-copy-status" role="status"></span></div>
+<!-- /view-tools -->
+<p class="lead">Can a pretrained model beat simple forecasts with eight weeks of orders? Compare four-week demand errors from TimesFM 2.5 and conventional methods, then check inventory performance on longer histories.</p>
+</div>
 <div class="controls">
-<label>Sample design<select id="sample"><option value="first">First observed weeks · changing sample</option><option value="same">Same 59 pairs · fixed forecast dates</option></select></label>
+<label>Sample design<select id="sample"><option value="first">First weeks · changing sample</option><option value="same">Same 59 pairs · fixed dates</option></select></label>
 <label>History available<select id="length" aria-label="History available"></select></label>
 </div>
 <div aria-live="polite"><div class="metrics" id="metrics"></div><p class="finding" id="finding"></p></div>
 <div class="split">
 <div class="scroll"><table aria-label="Short-history absolute error and signed bias">
 <thead><tr><th>Forecast</th><th>4-week WAPE ↓</th><th>Bias</th></tr></thead><tbody id="short"></tbody></table></div>
-<aside><h3>How stable is the difference?</h3><p id="uncertainty"></p>
+<aside><h2>How stable is the difference?</h2><p id="uncertainty"></p>
 <p class="note">The interval resamples whole SKUs 5,000 times, keeping their distribution centers together. Common demand shocks and repeated comparisons can still affect the ranking.</p></aside>
 </div>
 <p class="note">WAPE is the sum of absolute errors in four-week totals divided by total orders. Negative bias means underforecasting. The main TimesFM forecast sums weekly means. The median variant sums weekly medians as a sensitivity check.</p>
@@ -37,7 +73,7 @@
 <div class="controls">
 <label>Inventory sample<select id="period"><option value="136">Weeks 136–187 · 80 pairs</option><option value="84">Weeks 84–135 · 102 pairs</option></select></label>
 <label>Service requirement<select id="goal"><option value="180">95% fill in 180 of 200 runs</option><option value="194">95% fill in 194 of 200 runs</option><option value="0">95% fill on average</option></select></label>
-<label>Target multiplier<select id="search"><option value="0">Fixed at 100%</option><option value="1">Search 90% to 150% · retrospective</option></select></label>
+<label>Target multiplier<select id="search"><option value="0">Fixed at 100%</option><option value="1">90–150% · retrospective</option></select></label>
 </div>
 <div class="scroll"><table aria-label="Inventory performance by model"><thead><tr><th>Method</th><th>4-week WAPE ↓</th><th>Multiplier</th><th>Mean fill</th><th>Runs ≥95%</th><th>Stock (wk)</th></tr></thead><tbody id="ops"></tbody></table></div>
 <p class="finding" id="decision" aria-live="polite"></p>
@@ -47,7 +83,10 @@
 <p>With a 20% delay risk, mix three- and four-week demand. Forecast methods use 32 weeks of inputs plus 15 weeks for calibration. The direct block rule uses 12 weeks. All methods assume zero orders for missing entries and permit same-week transfers. Only supplier delay events change across paths.</p></details>
 </section>
 <footer><span>Historical Intel orders &nbsp; / &nbsp; Simulated operations</span>
-<div class="row"><a href="short_history.csv">Forecast CSV</a><a href="grid.csv">Inventory search CSV</a><a href="../launch/index.html">Next · New products →</a><a href="https://github.com/Josh-VonNeumann/semiconductor-supply-planning/tree/main/extensions/timesfm">Reproduce on GitHub</a></div></footer>
+<div class="row"><a href="short_history.csv">Forecast CSV</a><a href="grid.csv">Inventory search CSV</a><a href="https://github.com/Josh-VonNeumann/semiconductor-supply-planning/tree/main/extensions/timesfm">Code and methods</a></div></footer>
+<!-- site-end -->
+<nav class="ui-end" aria-label="Continue exploring"><a class="ui-return" href="../statistical/index.html" data-to="statistical"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg>Forecasting &amp; safety stock</a><a class="ui-next" href="../launch/index.html" data-to="launch">Next study &nbsp; / &nbsp; New product launches<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></nav>
+<!-- /site-end -->
 </main>
 <script src="data.js"></script>
 <script src="../common.js"></script>

@@ -3,19 +3,56 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Shared foundry capacity | Semiconductor supply planning</title>
-<meta name="description" content="Allocate wafer lots, reserve die and five early delivery slots across three products. Check lithography, dry etch and weekly service limits.">
+<title>Shared capacity allocation | Semiconductor supply planning</title>
+<meta name="description" content="Three products compete for five early delivery slots. Decide which week 15 lots to move into week 13, how much tested stock to release and how many new lots to start.">
+<!-- site-assets -->
+<link rel="icon" type="image/svg+xml" href="../../../site/mark.svg">
+<link rel="stylesheet" href="../../../site/base.css">
+<link rel="stylesheet" href="../../../site/analysis.css">
+<!-- /site-assets -->
 <link rel="stylesheet" href="../study.css">
 </head>
-<body>
-<main>
-<header><span class="cap">02 &nbsp; Foundry recovery &nbsp; / &nbsp; Technical studies</span>
-<nav class="nav"><a href="../../../index.html">Portfolio</a><a href="../../index.html">Supplier review</a><a href="../README.md" data-source="">Code and methods</a></nav></header>
-<nav class="tabs" aria-label="Foundry studies">
-<a href="index.html" aria-current="page">A &nbsp; Shared capacity</a>
-<a id="tabRisk" href="../risk/index.html">B &nbsp; Yield &amp; cycle risk</a></nav>
-<h1>Who gets the five pull-ins?</h1>
-<p class="lead">Three products share one foundry. At the end of W12, decide which W15 lots to move into W13, which tested die to release and how many new lots to start for later orders.</p>
+<body data-page="allocation" data-share="foundry/studies/allocation/" class="ui-foundry">
+<!-- site-nav -->
+<a href="#content" class="ui-skip">Skip to content</a>
+<header class="ui-top">
+<div class="ui-frame ui-bar">
+<a class="ui-brand" href="../../../index.html"><img alt="" width="30" height="30" src="../../../site/mark.svg">Supply chain analytics</a>
+<nav aria-label="Portfolio" class="ui-global"><a class="ui-section" href="../../../index.html">Overview</a><a class="ui-section" href="../../../inventory/index.html">Inventory planning</a><a class="ui-section is-section" href="../../index.html">Foundry recovery</a></nav>
+<div class="ui-tools">
+<a class="ui-brief" href="../../../Semiconductor-Supply-Planning.pdf"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v5h5M9 12h6m-6 4h5"/></svg>PDF brief</a><a href="https://github.com/Josh-VonNeumann/semiconductor-supply-planning" class="ui-code">GitHub <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<button type="button" data-directory aria-haspopup="dialog" class="ui-browse"
+ aria-keyshortcuts="Control+k Meta+k" title="All pages (Ctrl / ⌘ + K)"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>All pages</span></button>
+</div></div>
+
+<div class="ui-sub">
+<nav class="ui-frame ui-tabs" aria-label="Foundry recovery"><a class="ui-main-tab" href="../../index.html"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 20V4m0 16h16M8 16v-4m5 4V5m5 11V8"/></svg>Main case</a><a class="ui-study-label" href="../index.html"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>Technical studies</a><a class="ui-study-tab" href="index.html" aria-current="page" data-to="allocation"><span>A</span> Capacity allocation</a><a class="ui-study-tab" href="../risk/index.html" data-to="risk"><span>B</span> Yield &amp; cycle time</a></nav>
+<div class="ui-frame ui-crumb"><a class="" href="../../index.html">Foundry recovery</a><span aria-hidden="true">/</span>
+<button type="button" data-directory aria-haspopup="dialog">Capacity allocation<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+</div>
+</header>
+
+<dialog class="ui-directory" aria-labelledby="ui-directory-title">
+<div class="ui-dir-head"><h2 id="ui-directory-title">All pages</h2>
+<button type="button" class="ui-close" aria-label="Close menu" autofocus><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+<a class="ui-dir-overview" href="../../../index.html"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Portfolio overview</a>
+<div class="ui-dir-cols"><div class="ui-dir-group ui-inventory"><a class="ui-dir-main" href="../../../inventory/index.html">Inventory planning<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="ui-dir-hub" href="../../../extensions/index.html">Technical studies<span>Compare all 3 <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a><a class="ui-item ui-inventory" href="../../../extensions/statistical/index.html" data-to="statistical"><span class="ui-letter">A</span><span class="ui-item-text"><b>Forecasting &amp; safety stock</b></span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="ui-item ui-inventory" href="../../../extensions/timesfm/index.html" data-to="timesfm"><span class="ui-letter">B</span><span class="ui-item-text"><b>TimesFM benchmark</b></span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="ui-item ui-inventory" href="../../../extensions/launch/index.html" data-to="launch"><span class="ui-letter">C</span><span class="ui-item-text"><b>New product launches</b></span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div><div class="ui-dir-group ui-foundry"><a class="ui-dir-main" href="../../index.html">Foundry recovery<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="ui-dir-hub" href="../index.html">Technical studies<span>Compare both <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a><a class="ui-item ui-foundry" href="index.html" aria-current="page" data-to="allocation"><span class="ui-letter">A</span><span class="ui-item-text"><b>Shared capacity allocation</b></span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="ui-item ui-foundry" href="../risk/index.html" data-to="risk"><span class="ui-letter">B</span><span class="ui-item-text"><b>Yield &amp; cycle time risk</b></span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div></div>
+<div class="ui-dir-end"><a class="" href="../../../Semiconductor-Supply-Planning.pdf"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v5h5M9 12h6m-6 4h5"/></svg>Two-page brief</a>
+<a href="https://github.com/Josh-VonNeumann/semiconductor-supply-planning">GitHub <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+</dialog>
+<script src="../../../site/interactions.js" defer></script>
+<!-- /site-nav -->
+<main id="content">
+<div class="page-heading">
+<div><div class="page-meta">Study 02A   ·   Three products</div><h1>Shared capacity allocation</h1></div>
+<!-- view-tools -->
+<div class="ui-viewtools">
+<button type="button" data-reset disabled><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></svg>Reset</button>
+<button type="button" data-copy><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 .1l3-3a5 5 0 0 0-7-7l-2 2m3 6a5 5 0 0 0-7 0l-3 3a5 5 0 1 0 7 7l2-2"/></svg>Copy view</button>
+<span class="ui-copy-status" role="status"></span></div>
+<!-- /view-tools -->
+<p class="lead">Three products compete for five early delivery slots. Decide which week 15 lots to move into week 13, how much tested stock to release and how many new lots to start.</p>
+</div>
 <div class="choice">
 <label>Capacity plan<select id="plan"></select></label>
 <span class="flag" id="badge"></span>
@@ -74,6 +111,9 @@
 </details>
 <footer><span>SMT2020 simulation routes · Assumed commercial terms</span>
 <nav class="nav"><a href="plans.csv">Plan CSV</a><a href="actions.csv">Actions</a><a href="ledger.csv">Weekly ledger</a><a href="../README.md" data-source="">Assumptions</a></nav></footer>
+<!-- site-end -->
+<nav class="ui-end" aria-label="Continue exploring"><a class="ui-return" href="../../index.html" data-to="foundry"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg>Foundry recovery</a><a class="ui-next" href="../risk/index.html" data-to="risk">Next study &nbsp; / &nbsp; Yield &amp; cycle time risk<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></nav>
+<!-- /site-end -->
 </main>
 <script src="data.js"></script>
 <script src="../common.js"></script>

@@ -1,110 +1,104 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Foundry recovery | Week 12 review</title>
-<meta name="description" content="A synthetic semiconductor foundry case. Compare wafer starts, reserve releases and earlier deliveries under three scenarios.">
-<style>
-:root{--ink:#122f41;--muted:#506271;--line:#d3dfdf;--green:#00675e;--mint:#e2f3ec;--amber:#9a5005;--paper:#fffefa}
-*{box-sizing:border-box}
-body{background:#edf1f0;color:var(--ink);font:15px/1.43 'Segoe UI',Arial,sans-serif;margin:0;font-variant-numeric:tabular-nums}
-main{max-width:1180px;margin:24px auto;background:var(--paper);padding:28px 38px}
-header,section,footer{padding:16px 0;border-bottom:1px solid var(--line)}
-header{padding-top:0}
-footer{border:none;padding-bottom:0}
-.row,.controls{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.kicker,.tag,th,small{font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-.kicker{color:var(--green)}
-.tag{color:#774006;background:#ffedcc;padding:5px 10px;border-radius:4px}
-h1{font-size:clamp(26px,3vw,40px);line-height:1.1;margin:16px 0 10px;letter-spacing:-.035em}
-h2{font-size:1.17em;line-height:1.25;margin:0 0 8px;letter-spacing:-.015em}
-p{margin:5px 0}
-.lead{font-size:1.08em;max-width:91ch}
-.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px;background:var(--ink);color:white;padding:17px 20px;border-radius:6px}
-.metrics div+div{padding-left:20px;border-left:1px solid #587383}
-.metrics small{display:block;color:#bfd7d9}
-.metrics b{font-size:1.58em;font-weight:600}
-.split{display:grid;gap:30px;grid-template-columns:.86fr 1.25fr}
-.split>*{min-width:0}
-.flow{display:flex;overflow:hidden;height:13px;border-radius:3px;margin:13px 0 8px}
-.swatch{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
-.scroll{overflow:auto}
-table{border-collapse:collapse;width:100%;font-size:.91em;white-space:nowrap}
-td,th{padding:5px 7px;border-bottom:1px solid var(--line);text-align:right}
-td:first-child,th:first-child{text-align:left}
-th{color:var(--muted);font-size:.79em}
-tr:last-child td{border-bottom:none}
-.active{background:var(--mint);font-weight:650;color:var(--green)}
-.hint,footer,.fine{color:var(--muted);font-size:.89em;line-height:1.4}
-.hint{margin-top:8px}
-.controls{gap:10px;font-size:.9em;font-weight:600}
-select{font:inherit;border:1px solid #a1b6bb;background:white;color:var(--ink);padding:4px 7px;border-radius:4px}
-label{white-space:nowrap}
-.summary{font-size:.93em;color:var(--green);margin:6px 0 8px}
-.late{color:var(--amber);font-weight:600;background:#fff2db}
-.on{color:var(--green)}
-.bottom{grid-template-columns:1.25fr 1fr;gap:26px}
-.message{background:#eff5f3;border-left:3px solid #16877a;padding:12px 15px;font-size:.94em}
-.message p{margin:5px 0}
-.steps{font-size:.93em}
-details{margin-top:9px}
-summary{cursor:pointer;font-weight:600;color:var(--green)}
-a{color:var(--green);text-underline-offset:2px}
-@media(max-width:850px){
-main{margin:0;padding:18px}.split{grid-template-columns:1fr;gap:18px}.metrics{grid-template-columns:1fr 1fr}
-.metrics div:nth-child(3){border:none;padding:0}.metrics small{font-size:.65rem}.controls{margin:3px 0;flex-wrap:wrap}
-}
-@page{size:A4 portrait;margin:10mm}
-@media print{
-body,main{background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}
-main{padding:0;margin:0;max-width:none}body{font-size:11.5px}header,section,footer{padding:9px 0}
-.kicker,.tag,small{font-size:9px}h1{font-size:25px;margin:8px 0 4px}h2{margin-bottom:4px}
-.metrics{padding:10px 12px;margin-top:8px;grid-template-columns:repeat(4,1fr)}
-.metrics div+div{padding-left:10px;border-left:1px solid #587383}
-.split{grid-template-columns:.9fr 1.3fr;gap:16px}.bottom{grid-template-columns:1.2fr 1fr}
-td,th{padding:3px 4px}.scroll{overflow:visible}select{appearance:none;padding:0;border:0}.row{gap:4px}
-.message{padding:7px 10px}.controls{gap:6px}details,nav{display:none}
-}
-</style>
-<main>
-<nav class="row" style="margin-bottom:15px;font-size:14px;font-weight:600"><a href="../index.html">← Portfolio</a><span><a href="studies/index.html">Technical studies</a> &nbsp; · &nbsp; <a href="https://github.com/Josh-VonNeumann/semiconductor-supply-planning/tree/main/foundry">GitHub</a> &nbsp; · &nbsp; <a href="../Semiconductor-Supply-Planning.pdf">PDF brief</a></span></nav>
-<header>
-<div class="row"><span class="kicker">Semiconductor supply planning &nbsp; / &nbsp; 02 &nbsp; Foundry &nbsp; / &nbsp; Single product</span><span class="tag">Synthetic exercise · All figures assumed</span></div>
-<h1>Recover the 207,000-die shortfall by week 15</h1>
-<p class="lead">Authorize <b>$16,040</b> in premiums. Secure 107,000 tested die for W14 and advance four W15 lots to W13. Extra wafer starts would arrive in W21, five weeks after the recovery deadline.</p>
-<div class="metrics">
-<div><small>W12 commitment</small><b>900,000</b></div>
-<div><small>Delivered on time</small><b>693,000</b> &nbsp;77%</div>
-<div><small>Die yield</small><b>84%</b> &nbsp;vs 90%</div>
-<div><small>Worst clearance</small><b>W15</b> &nbsp;target W16</div>
+<title>Foundry delivery recovery | Semiconductor supply planning</title>
+<meta name="description" content="The foundry shipped 693,000 of 900,000 committed die in week 12. Compare ways to clear the 207,000-die backlog by week 16 and keep it clear through week 21.">
+<!-- site-assets -->
+<link rel="icon" type="image/svg+xml" href="../site/mark.svg">
+<link rel="stylesheet" href="../site/base.css">
+<link rel="stylesheet" href="../site/analysis.css">
+<!-- /site-assets -->
+
+</head>
+<body data-page="foundry" data-share="foundry/" class="ui-foundry">
+<!-- site-nav -->
+<a href="#content" class="ui-skip">Skip to content</a>
+<header class="ui-top">
+<div class="ui-frame ui-bar">
+<a class="ui-brand" href="../index.html"><img alt="" width="30" height="30" src="../site/mark.svg">Supply chain analytics</a>
+<nav aria-label="Portfolio" class="ui-global"><a class="ui-section" href="../index.html">Overview</a><a class="ui-section" href="../inventory/index.html">Inventory planning</a><a class="ui-section is-section" href="index.html" aria-current="page">Foundry recovery</a></nav>
+<div class="ui-tools">
+<a class="ui-brief" href="../Semiconductor-Supply-Planning.pdf"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v5h5M9 12h6m-6 4h5"/></svg>PDF brief</a><a href="https://github.com/Josh-VonNeumann/semiconductor-supply-planning" class="ui-code">GitHub <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<button type="button" data-directory aria-haspopup="dialog" class="ui-browse"
+ aria-keyshortcuts="Control+k Meta+k" title="All pages (Ctrl / ⌘ + K)"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>All pages</span></button>
+</div></div>
+
+<div class="ui-sub">
+<nav class="ui-frame ui-tabs" aria-label="Foundry recovery"><a class="ui-main-tab" href="index.html" aria-current="page"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 20V4m0 16h16M8 16v-4m5 4V5m5 11V8"/></svg>Main case</a><a class="ui-study-label" href="studies/index.html"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>Technical studies</a><a class="ui-study-tab" href="studies/allocation/index.html" data-to="allocation"><span>A</span> Capacity allocation</a><a class="ui-study-tab" href="studies/risk/index.html" data-to="risk"><span>B</span> Yield &amp; cycle time</a></nav>
+<div class="ui-frame ui-crumb"><a class="" href="index.html" aria-current="page">Foundry recovery</a><span aria-hidden="true">/</span>
+<button type="button" data-directory aria-haspopup="dialog">Main case<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
 </div>
 </header>
-<section class="split">
+
+<dialog class="ui-directory" aria-labelledby="ui-directory-title">
+<div class="ui-dir-head"><h2 id="ui-directory-title">All pages</h2>
+<button type="button" class="ui-close" aria-label="Close menu" autofocus><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+<a class="ui-dir-overview" href="../index.html"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Portfolio overview</a>
+<div class="ui-dir-cols"><div class="ui-dir-group ui-inventory"><a class="ui-dir-main" href="../inventory/index.html">Inventory planning<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="ui-dir-hub" href="../extensions/index.html">Technical studies<span>Compare all 3 <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a><a class="ui-item ui-inventory" href="../extensions/statistical/index.html" data-to="statistical"><span class="ui-letter">A</span><span class="ui-item-text"><b>Forecasting &amp; safety stock</b></span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="ui-item ui-inventory" href="../extensions/timesfm/index.html" data-to="timesfm"><span class="ui-letter">B</span><span class="ui-item-text"><b>TimesFM benchmark</b></span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="ui-item ui-inventory" href="../extensions/launch/index.html" data-to="launch"><span class="ui-letter">C</span><span class="ui-item-text"><b>New product launches</b></span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div><div class="ui-dir-group ui-foundry"><a class="ui-dir-main" href="index.html" aria-current="page">Foundry recovery<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="ui-dir-hub" href="studies/index.html">Technical studies<span>Compare both <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a><a class="ui-item ui-foundry" href="studies/allocation/index.html" data-to="allocation"><span class="ui-letter">A</span><span class="ui-item-text"><b>Shared capacity allocation</b></span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="ui-item ui-foundry" href="studies/risk/index.html" data-to="risk"><span class="ui-letter">B</span><span class="ui-item-text"><b>Yield &amp; cycle time risk</b></span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div></div>
+<div class="ui-dir-end"><a class="" href="../Semiconductor-Supply-Planning.pdf"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v5h5M9 12h6m-6 4h5"/></svg>Two-page brief</a>
+<a href="https://github.com/Josh-VonNeumann/semiconductor-supply-planning">GitHub <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+</dialog>
+<script src="../site/interactions.js" defer></script>
+<!-- /site-nav -->
+<main id="content">
+<div class="page-heading">
+<div><div class="page-meta">Case 02   ·   Single product, synthetic scenario</div><h1>Foundry delivery recovery</h1></div>
+<!-- view-tools -->
+<div class="ui-viewtools">
+<button type="button" data-reset disabled><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></svg>Reset</button>
+<button type="button" data-copy><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 .1l3-3a5 5 0 0 0-7-7l-2 2m3 6a5 5 0 0 0-7 0l-3 3a5 5 0 1 0 7 7l2-2"/></svg>Copy view</button>
+<span class="ui-copy-status" role="status"></span></div>
+<!-- /view-tools -->
+<p class="lead">A simulated foundry ships 693,000 of 900,000 promised die in week 12. Can it clear the 207,000-die backlog by week 16 and stay on schedule through week 21?</p>
+</div>
+<div class="controls case-choices">
+<label>Recovery plan<select id="choice"></select></label>
+<label>Five delayed lots<select id="scenario"><option value="Downside">Downside · W15 at 80% yield</option><option value="Base">Base · W14 at 84% yield</option><option value="Upside">Upside · W14 at 88% yield</option></select></label>
+</div>
+<div aria-live="polite">
+<div class="metrics">
+<div><small>Backlog cleared</small><b id="when"></b><span id="deadline"></span></div>
+<div><small>Action premium</small><b id="spend"></b><span>Incremental cash</span></div>
+<div><small>Late die-weeks</small><b id="exposure"></b><span>W13 through W21</span></div>
+<div><small>Premium + delay</small><b id="total"></b><span>At 2¢ per late die-week</span></div>
+</div>
+<p class="finding" id="outcome"></p>
+</div>
+<section class="split fab-compare">
 <div>
-<h2>Where the gap opened</h2>
-<p>Of 40 planned lots, 38 started in W04. Five missed the eight-week cycle. Only 33 reached delivery.</p>
-<div class="flow" id="flow" aria-hidden="true"></div>
-<table aria-label="Sequential loss attribution"><thead><tr><th>Driver</th><th>Calculation</th><th>Die short</th></tr></thead><tbody id="loss"></tbody></table>
-<p class="hint">Count the two missing lots and five late lots at planned yield. Apply the six-point yield loss only to the 825,000 gross die completed on time.</p>
+<h2>Remaining backlog</h2>
+<div class="plot-labels"><span><i></i>Chosen plan</span><span><i></i>Wait</span><span>Thousands of die</span></div>
+<div id="backlog-chart"></div>
+<p class="hint" id="change"></p>
 </div>
 <div>
-<h2>Which decisions hold through W21?</h2>
+<h2>Compare actions across all three releases</h2>
 <div class="scroll"><table aria-label="Decision comparison"><thead><tr><th>Action</th><th>Bank</th><th>Pull</th><th>Starts</th><th>Premium</th><th>Clear¹</th><th>Late²</th></tr></thead><tbody id="comparison"></tbody></table></div>
-<p class="hint">Bank in thousands of die. Pull and starts in lots. ¹ First week with zero backlog sustained in every path. ² Worst cumulative backlog in thousands of die-weeks, W13–W21.</p>
+<p class="hint">Select a row to see its weekly outcome. Bank in thousands of die. Pull and starts in lots. ¹ First week with zero backlog sustained in every path. ² Worst cumulative backlog in thousands of die-weeks, W13–W21.</p>
 </div>
 </section>
 <section>
-<div class="row">
 <h2>Weekly delivery check</h2>
-<div class="controls"><label>Action &nbsp;<select id="choice"></select></label><label>Release &nbsp;<select id="scenario"><option>Downside</option><option>Base</option><option>Upside</option></select></label></div>
-</div>
-<p class="summary" id="outcome" aria-live="polite"></p>
+<p class="note">Each week adds demand for 900,000 die. Pulling lots forward reduces W15 receipts by the same amount.</p>
 <div class="scroll"><table id="timeline" aria-label="Recovery in thousands of good die by week"></table></div>
-<p class="hint">Thousands of good die. Demand is 900 each week plus any backlog. The recommended plan subtracts the 90,000 die advanced to W13 from W15 output.</p>
 </section>
+<section class="split fab-why">
+<div><h2>Where the gap opened</h2>
+<p>Of 40 planned lots, 38 started in W04. Five missed the eight-week cycle. Only 33 reached delivery.</p>
+<div class="flow" id="flow" aria-hidden="true"></div>
+<table aria-label="Sequential loss attribution"><thead><tr><th>Driver</th><th>Calculation</th><th>Die short</th></tr></thead><tbody id="loss"></tbody></table>
+<p class="hint">Count the two missing lots and five late lots at planned yield. Apply the six-point yield loss only to the 825,000 gross die completed on time.</p></div>
+<div><h2>What changes the decision?</h2>
+<p>Of 3,996 plans, 144 clear all backorders by W16 and stay clear through W21. At an assumed 2¢ per late die-week, four pull-ins cut worst exposure from 307,000 to 127,000 die-weeks versus the least expensive feasible plan. The $3,600 penalty reduction exceeds the $3,200 premium by just <b>$400</b>. At 1¢ choose zero pull-ins. At 3¢ choose five.</p>
+<details><summary>Model boundaries and sensitivity</summary>
+<p>All decisions are locked before W13. The model minimizes incremental premiums plus the largest total end-of-week backlog charge across the three paths. No probabilities are assigned. Assumed regular lots have no competing demand, and reserve stock is available only once. The 33 completed W12 lots are separate from the five delayed lots. Site qualification, test and shipping capacity must be verified before deployment.</p>
+<div class="scroll"><table aria-label="Delay cost sensitivity"><thead><tr><th>¢ per die-week</th><th>Bank (k)</th><th>Pull</th><th>Starts</th><th>Premium</th><th>Worst score</th></tr></thead><tbody id="rates"></tbody></table></div></details></div></section>
+<details class="ops-note"><summary>What to confirm with the supplier for the recommended plan</summary>
 <section class="split bottom">
 <div class="steps">
-<h2>Decision and escalation</h2>
+<h2>Handover for the recommended plan</h2>
 <p><b>W13 Monday · Buyer.</b> Confirm that the reserve is qualified and unallocated. If fewer than 107,000 die can arrive in W14, escalate to the allocation lead for customer prioritization.</p>
 <p><b>W13 Friday · Supplier planner.</b> Verify 990,000 shipped. Replan immediately if the early lots miss dispatch or the five delayed lots project below 100,000 good die by W15.</p>
 <p><b>W14 close · Operations.</b> Escalate backlog above 10,000 to S&amp;OP. Confirm zero backlog at W15 close and review W04 start losses with the supplier.</p>
@@ -114,49 +108,19 @@ td,th{padding:3px 4px}.scroll{overflow:visible}select{appearance:none;padding:0;
 <p><b>Subject &nbsp; Part A recovery confirmation</b></p>
 <p>Please confirm by noon Monday which four W15 lots can ship in W13. Send lot IDs, test capacity and the revised W15 schedule. For the five delayed lots, please share the hold reason, projected yield and release date. If W15 output could fall below 100,000 good die from these lots, flag that risk today.</p>
 </div>
-</section>
-<footer>
-<h2>What changes the decision?</h2>
-<p>Of 3,996 plans, 144 clear all backorders by W16 and stay clear through W21. At an assumed 2¢ per late die-week, four pull-ins cut worst exposure from 307,000 to 127,000 die-weeks versus the least expensive feasible plan. The $3,600 penalty reduction exceeds the $3,200 premium by just <b>$400</b>. At 1¢ choose zero pull-ins. At 3¢ choose five.</p>
-<p><b>Scenario assumptions.</b> One lot has 25 wafers × 1,000 gross die. Regular output is 40 lots/week at 90%. Delayed lots release at W14/84% (base), W15/80% (downside) or W14/88% (upside). Caps and incremental prices are 110,000 reserve die at $120 per thousand, five pull-ins at $800 per lot and five new lots at $1,500 per lot. Assume no other inventory, disruption, transit delay, holding charge or reserve refill cost. All costs are illustrative USD.</p>
-<details><summary>Explore the three-product case</summary>
-<p>Carry the same W12 gap into <a href="studies/allocation/index.html">shared capacity planning</a>, then <a href="studies/risk/index.html">test yield and cycle risk</a>. Those studies use SMT2020 simulation data, new call-offs and competing products. Their operating conditions and cost totals differ from this single-product brief.</p></details>
-<details><summary>Model boundaries and sensitivity</summary>
-<p>All decisions are locked before W13. The model minimizes incremental premiums plus the largest total end-of-week backlog charge across the three paths. No probabilities are assigned. Assumed regular lots have no competing demand, and reserve stock is available only once. The 33 completed W12 lots are separate from the five delayed lots. Site qualification, test and shipping capacity must be verified before deployment.</p>
-<div class="scroll"><table><thead><tr><th>¢ per die-week</th><th>Bank (k)</th><th>Pull</th><th>Starts</th><th>Premium</th><th>Worst score</th></tr></thead><tbody id="rates"></tbody></table></div></details>
-<nav><p><a href="../inventory/index.html">← Inventory review</a> &nbsp;·&nbsp; <a href="weekly.csv" download>Weekly flows</a> &nbsp;·&nbsp; <a href="sensitivity.csv" download>Penalty sensitivity</a> &nbsp;·&nbsp; <a href="README.md">Model notes</a></p></nav>
-</footer>
+</section></details>
+<details><summary>Data and assumptions</summary>
+<p>This is an entirely synthetic case. All costs are incremental and all volumes and constraints are assumed.</p>
+<p><b>Scenario assumptions.</b> One lot has 25 wafers × 1,000 gross die. Regular output is 40 lots/week at 90%. Delayed lots release at W14/84% (base), W15/80% (downside) or W14/88% (upside). Caps and incremental prices are 110,000 reserve die at $120 per thousand, five pull-ins at $800 per lot and five new lots at $1,500 per lot. Assume no other inventory, disruption, transit delay, holding charge or reserve refill cost. All costs are illustrative USD.</p></details>
+<footer><span>Synthetic single-product case · Illustrative USD</span>
+<div class="row"><a href="weekly.csv" download>Weekly flows</a><a href="sensitivity.csv" download>Penalty sensitivity</a><a href="README.md">Model notes</a></div></footer>
+<!-- site-end -->
+<div class="ui-related"><div class="ui-related-head"><h2>Technical studies</h2><a class="ui-hub-link" href="studies/index.html">Compare studies <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div><a class="ui-item ui-foundry" href="studies/allocation/index.html" data-to="allocation"><span class="ui-letter">A</span><span class="ui-item-text"><b>Shared capacity allocation</b><span>Allocate wafer starts and five early delivery slots across three products.</span></span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="ui-item ui-foundry" href="studies/risk/index.html" data-to="risk"><span class="ui-letter">B</span><span class="ui-item-text"><b>Yield &amp; cycle time risk</b><span>Test those commitments on 10,000 yield and cycle time paths.</span></span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div>
+<!-- /site-end -->
 </main>
 <script>
 const model=__MODEL__;
 if (location.protocol === 'https:') document.querySelector('a[href="README.md"]').href='https://github.com/Josh-VonNeumann/semiconductor-supply-planning/blob/main/foundry/README.md';
-const el=id=>document.getElementById(id), fmt=n=>n.toLocaleString('en-US'), usd=n=>'$'+fmt(n);
-const cells=(a,tag='td')=>a.map(v=>'<'+tag+'>'+v+'</'+tag+'>').join('');
-const labels=['Starts','Cycle slip','Yield'], formulas=['2 × 22,500','5 × 22,500','825,000 × 6%'], colors=['#365975','#cb7c21','#008478'];
-Object.values(model.loss).forEach((n,i)=>{
-  el('flow').innerHTML+='<div style="background:'+colors[i]+';width:'+100*n/model.gap+'%"></div>';
-  el('loss').innerHTML+='<tr>'+cells(['<span class="swatch" style="background:'+colors[i]+'"></span>'+labels[i],formulas[i],fmt(n)])+'</tr>';
-});
-for(const [name,p] of Object.entries(model.plans)){
-  el('choice').add(new Option(name,name,false,name==='Selected'));
-  el('comparison').innerHTML+='<tr class="'+(name==='Selected'?'active':'')+'">'+cells([name,p.bank_k,p.pull,p.start,usd(p.premium_usd),p.clear?'W'+p.clear:'>W21',fmt(p.worst_die_weeks/1000)])+'</tr>';
-}
-for(const p of model.rates){
-  el('rates').innerHTML+='<tr>'+cells([p.rate,p.bank_k,p.pull,p.start,usd(p.premium_usd),usd(p.score_usd)])+'</tr>';
-}
-function show(){
-  const plan=model.plans[el('choice').value], rows=plan.paths[el('scenario').value];
-  const last=Math.max(12,...rows.filter(r=>r.backlog).map(r=>r.week));
-  const score=plan.premium_usd+0.02*rows.reduce((total,r)=>total+r.backlog,0);
-  const released=rows.find(r=>r.delayed);
-  el('outcome').textContent=fmt(released.delayed)+' delayed die released in W'+released.week+'  ·  '+(last===21?'Open at W21':'Sustained clearance W'+(last+1))+'  ·  '+usd(score)+' including the delay charge on this path';
-  let table='<thead><tr>'+cells(['Good die (k)',...rows.map(r=>'W'+r.week)],'th')+'</tr></thead><tbody>';
-  for(const [field,label] of Object.entries({receipts:'Receipts',shipped:'Shipped',backlog:'Ending backlog',stock:'Ending stock'})){
-    table+='<tr><td>'+label+'</td>'+rows.map(r=>'<td class="'+(field==='backlog'?(r[field]?'late':'on'):'')+'">'+fmt(r[field]/1000)+'</td>').join('')+'</tr>';
-  }
-  el('timeline').innerHTML=table+'</tbody>';
-}
-el('choice').onchange=el('scenario').onchange=show;
-show();
 </script>
-</html>
+<script src="recovery.js"></script>
+</body></html>

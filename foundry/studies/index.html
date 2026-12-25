@@ -4,25 +4,63 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Foundry studies | Semiconductor supply planning</title>
-<meta name="description" content="Compare early delivery slots across three products and test yield and cycle risks on a fixed wafer-start plan.">
+<meta name="description" content="The same 207,000-die gap now competes with two other products. Allocate a release in A, then take that plan into B to test whether all three products can ship on time.">
+<!-- site-assets -->
+<link rel="icon" type="image/svg+xml" href="../../site/mark.svg">
+<link rel="stylesheet" href="../../site/base.css">
+<link rel="stylesheet" href="../../site/analysis.css">
+<!-- /site-assets -->
 <link rel="stylesheet" href="../../extensions/studies.css">
 </head>
-<body>
-<main>
-<header><span class="cap">02 &nbsp; Foundry recovery &nbsp; / &nbsp; Technical studies</span>
-<div class="row"><a href="../../index.html">Portfolio</a><a href="../index.html">← Supplier review</a><a href="https://github.com/Josh-VonNeumann/semiconductor-supply-planning/tree/main/foundry/studies">Code and methods</a></div></header>
-<h1>What can one foundry commit to?</h1>
-<p class="intro">Start with the 207,000-die gap from the supplier review. Add two competing products and later orders. Allocate a single W13 release, then see which commitments survive when yields and completion dates vary.</p>
+<body data-page="manufacturing" data-share="foundry/studies/" class="ui-foundry">
+<!-- site-nav -->
+<a href="#content" class="ui-skip">Skip to content</a>
+<header class="ui-top">
+<div class="ui-frame ui-bar">
+<a class="ui-brand" href="../../index.html"><img alt="" width="30" height="30" src="../../site/mark.svg">Supply chain analytics</a>
+<nav aria-label="Portfolio" class="ui-global"><a class="ui-section" href="../../index.html">Overview</a><a class="ui-section" href="../../inventory/index.html">Inventory planning</a><a class="ui-section is-section" href="../index.html">Foundry recovery</a></nav>
+<div class="ui-tools">
+<a class="ui-brief" href="../../Semiconductor-Supply-Planning.pdf"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v5h5M9 12h6m-6 4h5"/></svg>PDF brief</a><a href="https://github.com/Josh-VonNeumann/semiconductor-supply-planning" class="ui-code">GitHub <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<button type="button" data-directory aria-haspopup="dialog" class="ui-browse"
+ aria-keyshortcuts="Control+k Meta+k" title="All pages (Ctrl / ⌘ + K)"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>All pages</span></button>
+</div></div>
+
+<div class="ui-sub">
+<nav class="ui-frame ui-tabs" aria-label="Foundry recovery"><a class="ui-main-tab" href="../index.html"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 20V4m0 16h16M8 16v-4m5 4V5m5 11V8"/></svg>Main case</a><a class="ui-study-label" href="index.html" aria-current="page"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>Technical studies</a><a class="ui-study-tab" href="allocation/index.html" data-to="allocation"><span>A</span> Capacity allocation</a><a class="ui-study-tab" href="risk/index.html" data-to="risk"><span>B</span> Yield &amp; cycle time</a></nav>
+<div class="ui-frame ui-crumb"><a class="" href="../index.html">Foundry recovery</a><span aria-hidden="true">/</span>
+<button type="button" data-directory aria-haspopup="dialog">Technical studies<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+</div>
+</header>
+
+<dialog class="ui-directory" aria-labelledby="ui-directory-title">
+<div class="ui-dir-head"><h2 id="ui-directory-title">All pages</h2>
+<button type="button" class="ui-close" aria-label="Close menu" autofocus><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+<a class="ui-dir-overview" href="../../index.html"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Portfolio overview</a>
+<div class="ui-dir-cols"><div class="ui-dir-group ui-inventory"><a class="ui-dir-main" href="../../inventory/index.html">Inventory planning<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="ui-dir-hub" href="../../extensions/index.html">Technical studies<span>Compare all 3 <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a><a class="ui-item ui-inventory" href="../../extensions/statistical/index.html" data-to="statistical"><span class="ui-letter">A</span><span class="ui-item-text"><b>Forecasting &amp; safety stock</b></span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="ui-item ui-inventory" href="../../extensions/timesfm/index.html" data-to="timesfm"><span class="ui-letter">B</span><span class="ui-item-text"><b>TimesFM benchmark</b></span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="ui-item ui-inventory" href="../../extensions/launch/index.html" data-to="launch"><span class="ui-letter">C</span><span class="ui-item-text"><b>New product launches</b></span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div><div class="ui-dir-group ui-foundry"><a class="ui-dir-main" href="../index.html">Foundry recovery<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="ui-dir-hub" href="index.html" aria-current="page">Technical studies<span>Compare both <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a><a class="ui-item ui-foundry" href="allocation/index.html" data-to="allocation"><span class="ui-letter">A</span><span class="ui-item-text"><b>Shared capacity allocation</b></span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="ui-item ui-foundry" href="risk/index.html" data-to="risk"><span class="ui-letter">B</span><span class="ui-item-text"><b>Yield &amp; cycle time risk</b></span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div></div>
+<div class="ui-dir-end"><a class="" href="../../Semiconductor-Supply-Planning.pdf"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v5h5M9 12h6m-6 4h5"/></svg>Two-page brief</a>
+<a href="https://github.com/Josh-VonNeumann/semiconductor-supply-planning">GitHub <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+</dialog>
+<script src="../../site/interactions.js" defer></script>
+<!-- /site-nav -->
+<main id="content">
+<div class="page-heading">
+<div><div class="page-meta">Case 02   ·   Technical studies</div><h1>Foundry studies</h1></div>
+
+<p class="lead">The same 207,000-die gap now competes with two other products. Allocate a release in A, then take that plan into B to test whether all three products can ship on time.</p>
+</div>
 <nav class="all" aria-label="Foundry studies">
 <a class="tile" href="allocation/index.html"><span class="letter">A</span>
-<div><h2>Shared capacity</h2><p>Allocate whole wafer lots, tested reserve stock and overtime across lithography and dry etch. Try removing overtime.</p></div>
+<div><h2>Shared capacity allocation</h2><p>Allocate whole wafer lots, tested reserve stock and overtime across lithography and dry etch. Try removing overtime.</p></div>
 <div class="example"><b>9 requests · 5 slots</b><p>The shared plan brings three P4 lots and two P1 lots forward. P9 keeps its original date.</p></div><span class="arrow" aria-hidden="true">→</span></a>
 <a class="tile" href="risk/index.html"><span class="letter">B</span>
-<div><h2>Yield and cycle risk</h2><p>Compare five fixed releases on paired paths. Switch between a shared disruption and independent events with the same per-lot probability.</p></div>
+<div><h2>Yield &amp; cycle time risk</h2><p>Compare five fixed releases on paired paths. Switch between a shared disruption and independent events with the same per-lot probability.</p></div>
 <div class="example"><b>65.20% → 81.15% all clear</b><p>Moving the cover floor from 5% to 6% forces a fifth P1 lot in the 10% shared shock experiment.</p></div><span class="arrow" aria-hidden="true">→</span></a>
 </nav>
 <div class="hubfoot"><strong>Scope.</strong> The <a href="https://p2schedgen.fernuni-hagen.de/downloads/simulation">SMT2020 testbed</a> supplies route times and simulated lot completions. Customer orders, yield, prices, capacity limits and disruptions are assumptions. This expanded case uses product-specific cycles and a confirmed W15 hold release, so its costs cannot be compared directly to the single-product brief.</div>
-<footer><span>Benchmark simulation · Illustrative decisions</span><div class="row"><a href="https://doi.org/10.1109/TSM.2020.3001933">Testbed paper</a><a href="../../inventory/index.html">01 Inventory</a><a href="../index.html">02 Foundry recovery</a></div></footer>
+<footer><span>Benchmark simulation · Illustrative decisions</span><div class="row"><a href="https://doi.org/10.1109/TSM.2020.3001933">Testbed paper</a></div></footer>
+<!-- site-end -->
+<a class="ui-return" href="../index.html"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg>Back to foundry recovery</a>
+<!-- /site-end -->
 </main>
 </body>
 </html>

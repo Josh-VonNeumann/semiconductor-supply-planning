@@ -51,7 +51,7 @@ function update() {
   el("decision").innerHTML = "<b>"+decisions[k][0]+"</b> "+decisions[k][1];
   el("feasible").hidden = infeasible;
   el("infeasible").hidden = !infeasible;
-  el("tabRisk").href = "../risk/index.html"+(approved?"?plan="+k:"");
+  // The shared navigation carries approved orders into the risk study.
   if (infeasible) {
     fields([["Current bank","150,000","qualified die"],["Minimum bank",number(data.min_bank*1000),"if no overtime"],
             ["Extra release","+8,000","die to negotiate"],["Or buy overtime",data.min_blocks+" blocks","at current bank limit"]]);

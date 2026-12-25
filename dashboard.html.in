@@ -3,93 +3,68 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Inventory & service | Semiconductor supply planning</title>
-<meta name="description" content="Compare inventory targets for 24 microprocessor SKUs across five distribution centers. Explore how supplier delays and cross-shipping change service reliability.">
-<style>
-:root{--ink:#122f41;--slate:#506271;--rule:#d3dfdf;--teal:#00675e;--cool:#e2f3ec;--ochre:#944605;--paper:#fffefa}
-*{box-sizing:border-box}
-body{background:#edf1f0;color:var(--ink);font:15px/1.46 "Segoe UI",Arial,sans-serif;margin:0;font-variant-numeric:tabular-nums}
-main{margin:24px auto;padding:26px 38px 20px;background:var(--paper);max-width:1180px}
-nav,.row,.controls{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-nav{border-bottom:1px solid var(--rule);padding-bottom:16px}
-small,.cap,th,label{font-weight:650;font-size:12px;letter-spacing:.07em;text-transform:uppercase}
-.cap{color:var(--teal)}
-a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:3px}
-nav a{font-weight:600;font-size:14px}
-h1{font-size:clamp(27px,3.15vw,40px);line-height:1.1;margin:21px 0 9px;letter-spacing:-.036em}
-h2{font-size:20px;line-height:1.25;margin:0;letter-spacing:-.015em}
-p{margin:6px 0}
-.lead{font-size:16px;color:var(--slate)}
-.controls{margin:20px 0 14px;display:grid;grid-template-columns:1.2fr 1fr 1fr 1.35fr}
-label{color:var(--slate);display:block;font-size:11px}
-select{display:block;color:var(--ink);font:600 14px "Segoe UI",Arial,sans-serif;border:1px solid #aec2c3;border-radius:4px;width:100%;margin-top:6px;background:white;padding:8px;cursor:pointer}
-select:focus,summary:focus{outline:3px solid #d48a22}
-.metrics{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;background:var(--ink);color:white;padding:17px 22px;gap:14px;border-radius:6px}
-.metrics div+div{border-left:1px solid #567280;padding-left:20px}
-.metrics b{font-size:26px;line-height:1.3;font-weight:600;display:block;margin-top:3px}
-.metrics div:first-child b{color:#9eebce}
-.metrics small{color:#c3dadd;font-size:11px}
-#verdict{padding:10px 14px;background:#eff6f2;color:#244c46;font-size:14px;margin:8px 0 0;border-left:3px solid var(--teal)}
-section,footer{margin-top:21px;padding-top:19px;border-top:1px solid var(--rule)}
-.note,footer,details{font-size:13px;color:var(--slate)}
-table{border-collapse:collapse;width:100%;margin-top:12px;white-space:nowrap}
-th,td{text-align:right;padding:9px 11px;border-bottom:1px solid #dee6e4}
-th{text-transform:none;letter-spacing:0;color:var(--slate);background:#f5f6f3}
-td:first-child,th:first-child{text-align:left}
-td{font-size:14px}
-tfoot{color:var(--slate)}
-.selected{background:var(--cool);color:#005149;font-weight:650}
-.scroll{overflow-x:auto}
-.chart{width:29%}
-.plot{background:repeating-linear-gradient(90deg,#d4dfdb 0 1px,transparent 1px 25%);height:22px;position:relative;border-right:1px solid #d4dfdb;min-width:155px}
-.band,.mean,.line{position:absolute}
-.line{height:124%;top:-12%;left:75%;border-left:2px dashed #c76c1f}
-.band{height:7px;top:8px;background:#90c0ba;border-radius:2px}
-.mean{width:11px;height:11px;top:6px;background:#00675e;border:2px solid white;border-radius:50%;transform:translateX(-50%)}
-.axes{display:flex;justify-content:space-between;font-weight:500}
-.warn{color:var(--ochre);font-weight:600}
-legend{padding:0}
-#week{width:124px;margin:0}
-details{margin-top:13px}
-summary{cursor:pointer;font-weight:600;color:var(--teal)}
-details p{max-width:98ch}
-.callout{display:grid;grid-template-columns:1fr 1fr;gap:25px;background:#f2f4ef;padding:15px 18px;margin-top:17px;font-size:14px}
-.callout p{margin-bottom:0}
-footer{display:flex;gap:14px;flex-wrap:wrap;align-items:baseline;justify-content:space-between}
-@media(max-width:840px){main{padding:20px;margin:0}.metrics,.controls,.callout{grid-template-columns:1fr 1fr}.metrics div:nth-child(3){border:0;padding:0}.metrics b{font-size:23px}.metrics{padding:15px}.callout{grid-template-columns:1fr;gap:14px}th,td{padding:7px}.row{gap:7px}}
-@media(max-width:490px){main{padding:15px}.controls{gap:10px}.metrics div+div{padding-left:10px}select{font-size:12px;padding:7px 3px}.metrics small,label{font-size:10px;letter-spacing:.03em}.metrics b{font-size:20px}h2{font-size:18px}}
-.print{display:none}
-@page{size:A4 portrait;margin:10mm}
-@media print{
-body,main{margin:0;padding:0;background:white;line-height:1.36}main{zoom:.755}a{text-decoration:none}.scroll{overflow:visible}
-*{print-color-adjust:exact}nav a,details,footer{display:none}.print{display:block}
-h1{font-size:30px;margin:14px 0 7px}.lead{font-size:15px}
-.controls{grid-template-columns:repeat(4,1fr);margin:12px 0}.metrics{grid-template-columns:1.27fr 1fr 1fr 1fr;padding:14px}
-.metrics div+div{padding-left:12px;border-left:1px solid #567280}
-.callout{grid-template-columns:1fr 1fr;gap:18px;padding:12px 15px;margin-top:12px}
-select{appearance:none;border:0;padding:0;background:none}section{padding-top:14px;margin-top:15px}
-#week{width:auto}th,td{padding:6px 7px}nav{padding-bottom:10px}table{margin-top:9px}
-.method{font-size:13.5px;color:#394e5b}
-}
-</style>
+<title>Inventory &amp; cross-shipping | Semiconductor supply planning</title>
+<meta name="description" content="Find the lowest stock target that meets the service requirement. The simulation uses 52 weeks of Intel orders for 24 products across five distribution centers.">
+<!-- site-assets -->
+<link rel="icon" type="image/svg+xml" href="../site/mark.svg">
+<link rel="stylesheet" href="../site/base.css">
+<link rel="stylesheet" href="../site/analysis.css">
+<!-- /site-assets -->
+
 </head>
-<body>
-<main>
-<nav><span class="cap"><a href="../index.html">← Portfolio</a> &nbsp; / &nbsp; 01 &nbsp; Inventory</span><div class="row"><a href="../extensions/index.html">Technical studies</a><a href="https://github.com/Josh-VonNeumann/semiconductor-supply-planning">GitHub</a><a href="../Semiconductor-Supply-Planning.pdf">PDF brief</a><a href="../foundry/index.html">02 &nbsp; Foundry recovery →</a></div><span class="print warn">Historical orders · Simulated operations</span></nav>
-<h1>How much inventory buys 95% service?</h1>
-<p class="lead">Compare four replenishment rules across five distribution centers. Each simulation replays the same Intel orders under a different supplier delay schedule.</p>
+<body data-page="inventory" data-share="inventory/" class="ui-inventory">
+<!-- site-nav -->
+<a href="#content" class="ui-skip">Skip to content</a>
+<header class="ui-top">
+<div class="ui-frame ui-bar">
+<a class="ui-brand" href="../index.html"><img alt="" width="30" height="30" src="../site/mark.svg">Supply chain analytics</a>
+<nav aria-label="Portfolio" class="ui-global"><a class="ui-section" href="../index.html">Overview</a><a class="ui-section is-section" href="index.html" aria-current="page">Inventory planning</a><a class="ui-section" href="../foundry/index.html">Foundry recovery</a></nav>
+<div class="ui-tools">
+<a class="ui-brief" href="../Semiconductor-Supply-Planning.pdf"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v5h5M9 12h6m-6 4h5"/></svg>PDF brief</a><a href="https://github.com/Josh-VonNeumann/semiconductor-supply-planning" class="ui-code">GitHub <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<button type="button" data-directory aria-haspopup="dialog" class="ui-browse"
+ aria-keyshortcuts="Control+k Meta+k" title="All pages (Ctrl / ⌘ + K)"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>All pages</span></button>
+</div></div>
+
+<div class="ui-sub">
+<nav class="ui-frame ui-tabs" aria-label="Inventory planning"><a class="ui-main-tab" href="index.html" aria-current="page"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 20V4m0 16h16M8 16v-4m5 4V5m5 11V8"/></svg>Main case</a><a class="ui-study-label" href="../extensions/index.html"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>Technical studies</a><a class="ui-study-tab" href="../extensions/statistical/index.html" data-to="statistical"><span>A</span> Forecasting</a><a class="ui-study-tab" href="../extensions/timesfm/index.html" data-to="timesfm"><span>B</span> TimesFM</a><a class="ui-study-tab" href="../extensions/launch/index.html" data-to="launch"><span>C</span> New products</a></nav>
+<div class="ui-frame ui-crumb"><a class="" href="index.html" aria-current="page">Inventory planning</a><span aria-hidden="true">/</span>
+<button type="button" data-directory aria-haspopup="dialog">Main case<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+</div>
+</header>
+
+<dialog class="ui-directory" aria-labelledby="ui-directory-title">
+<div class="ui-dir-head"><h2 id="ui-directory-title">All pages</h2>
+<button type="button" class="ui-close" aria-label="Close menu" autofocus><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+<a class="ui-dir-overview" href="../index.html"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Portfolio overview</a>
+<div class="ui-dir-cols"><div class="ui-dir-group ui-inventory"><a class="ui-dir-main" href="index.html" aria-current="page">Inventory planning<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="ui-dir-hub" href="../extensions/index.html">Technical studies<span>Compare all 3 <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a><a class="ui-item ui-inventory" href="../extensions/statistical/index.html" data-to="statistical"><span class="ui-letter">A</span><span class="ui-item-text"><b>Forecasting &amp; safety stock</b></span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="ui-item ui-inventory" href="../extensions/timesfm/index.html" data-to="timesfm"><span class="ui-letter">B</span><span class="ui-item-text"><b>TimesFM benchmark</b></span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="ui-item ui-inventory" href="../extensions/launch/index.html" data-to="launch"><span class="ui-letter">C</span><span class="ui-item-text"><b>New product launches</b></span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div><div class="ui-dir-group ui-foundry"><a class="ui-dir-main" href="../foundry/index.html">Foundry recovery<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="ui-dir-hub" href="../foundry/studies/index.html">Technical studies<span>Compare both <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a><a class="ui-item ui-foundry" href="../foundry/studies/allocation/index.html" data-to="allocation"><span class="ui-letter">A</span><span class="ui-item-text"><b>Shared capacity allocation</b></span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="ui-item ui-foundry" href="../foundry/studies/risk/index.html" data-to="risk"><span class="ui-letter">B</span><span class="ui-item-text"><b>Yield &amp; cycle time risk</b></span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div></div>
+<div class="ui-dir-end"><a class="" href="../Semiconductor-Supply-Planning.pdf"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v5h5M9 12h6m-6 4h5"/></svg>Two-page brief</a>
+<a href="https://github.com/Josh-VonNeumann/semiconductor-supply-planning">GitHub <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+</dialog>
+<script src="../site/interactions.js" defer></script>
+<!-- /site-nav -->
+<main id="content">
+<div class="page-heading">
+<div><div class="page-meta">Case 01   ·   Historical orders, simulated supply</div><h1>Inventory &amp; cross-shipping</h1></div>
+<!-- view-tools -->
+<div class="ui-viewtools">
+<button type="button" data-reset disabled><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></svg>Reset</button>
+<button type="button" data-copy><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 .1l3-3a5 5 0 0 0-7-7l-2 2m3 6a5 5 0 0 0-7 0l-3 3a5 5 0 1 0 7 7l2-2"/></svg>Copy view</button>
+<span class="ui-copy-status" role="status"></span></div>
+<!-- /view-tools -->
+<p class="lead">Find the lowest stock target that meets the service requirement. The simulation uses 52 weeks of Intel orders for 24 products across five distribution centers.</p>
+</div>
 <div class="controls">
 <label>Supplier delay risk<select id="risk"><option value="0">0% · on time</option><option value="20" selected>20% · base case</option><option value="40">40% · stress</option></select></label>
 <label>Fulfillment<select id="ship"><option value="1">Cross-ship</option><option value="0">Local only</option></select></label>
 <label>Missing weeks<select id="gap"><option value="zero">Zero orders</option><option value="carry">Last observed</option></select></label>
-<label>Service requirement<select id="goal"><option value="mean">95% on average</option><option value="reliable">95% in 90% of runs</option></select></label>
+<label>Service requirement<select id="goal"><option value="mean">95% on average</option><option value="reliable">95% in 9 of 10 runs</option></select></label>
 </div>
 <div aria-live="polite">
 <div class="metrics"><div><small id="label">Lowest stock to qualify</small><b id="rule"></b></div><div><small>Mean unit fill</small><b id="fill"></b></div><div><small>Mean stock · weeks</small><b id="stock"></b></div><div><small>Runs reaching 95%</small><b id="chance"></b></div></div>
 <p id="verdict"></p></div>
 <section>
 <div class="row"><h2>Policy comparison</h2><span class="note">Weeks 136–187 &nbsp; / &nbsp; 24 SKUs &nbsp; / &nbsp; 80 SKU–center pairs &nbsp; / &nbsp; 200 runs</span></div>
-<div class="scroll"><table><thead><tr><th>Buy target</th><th class="chart"><div class="axes"><span>80%</span><span>85%</span><span>90%</span><span class="warn">95%</span><span>100%</span></div></th><th>Mean fill</th><th>5th–95th pct.</th><th>Stock (wk)</th><th>Cross-shipped¹</th><th>Runs ≥95%</th></tr></thead><tbody id="comparison"></tbody></table></div>
+<div class="scroll"><table aria-label="Stock policies and unit fill"><thead><tr><th>Buy target</th><th class="chart"><div class="axes"><span>80%</span><span>85%</span><span>90%</span><span class="warn">95%</span><span>100%</span></div></th><th>Mean fill</th><th>5th–95th pct.</th><th>Stock (wk)</th><th>Cross-shipped¹</th><th>Runs ≥95%</th></tr></thead><tbody id="comparison"></tbody></table></div>
 <p class="note">The dot marks mean fill. The bar spans the middle 90% of simulated supply paths. The dashed line marks 95% fill. ¹ Share of order units sent from another center.</p>
 <details><summary>How the rules work and what the simulation assumes</summary>
 <p>Only customer orders are observed. Eligibility requires eight consecutive observed weeks through week 135 at two or more centers for the same SKU. The 262 missing entries out of 4,160 evaluation cells default to zero. Switch to last observed orders to stress this assumption. New launches after week 135 are excluded.</p>
@@ -100,11 +75,11 @@ select{appearance:none;border:0;padding:0;background:none}section{padding-top:14
 <div class="print method" id="tradeoff"></div>
 </section>
 <section>
-<div class="row"><h2>Weekly shortage review</h2><select id="week" aria-label="Review week"></select></div>
-<p class="note">Fixed example &nbsp;·&nbsp; P90 with cross-shipping, first 20% delay path, zero-filled gaps. This review stays separate from the controls above.</p>
-<div class="scroll"><table><thead><tr><th>SKU / center</th><th>Local gap</th><th>Cross-shipped</th><th>Still short</th><th>Open POs¹</th><th>New buy</th><th>Next action</th></tr></thead><tbody id="actions"></tbody></table></div>
+<div class="row"><h2>Inspect a weekly shortage</h2><select id="week" aria-label="Review week"></select></div>
+<p class="note">This example uses a fixed P90 policy, cross-shipping and one 20% delay path. Only the week selector changes this table.</p>
+<div class="scroll"><table aria-label="Weekly shortages by SKU and center"><thead><tr><th>SKU / center</th><th>Local gap</th><th>Cross-shipped</th><th>Still short</th><th>Open POs¹</th><th>New buy</th><th>Next action</th></tr></thead><tbody id="actions"></tbody></table></div>
 <p class="note">Up to five largest local gaps by units. ¹ Previously placed orders still in transit. New buys are placed before current orders are known. The action column describes a follow-up outside the simulation.</p>
-<div class="callout">
+<div class="callout" id="week-comment">
 <div><strong>Week 156 &nbsp; / &nbsp; Ask before expediting</strong><p>DELTA needs 47,277 more units of SKU-C-4. GAMMA, ALPHA and BETA can cover 33,494 together. Check the shipping cutoff and stock eligibility with logistics before committing.</p></div>
 <div><strong>Owner &nbsp; / &nbsp; Supply planner</strong><p>Ask the supplier whether 13,783 of the 132,326 units already inbound can arrive this week. If the cutoff is missed, escalate the remaining gap to the account team. No recovery credit is assumed.</p></div>
 </div>
@@ -113,14 +88,14 @@ select{appearance:none;border:0;padding:0;background:none}section{padding-top:14
 <p><b>Order data.</b> Manary &amp; Willems (2022), <i>M&amp;SOM</i>, <a href="https://doi.org/10.1287/msom.2020.0933">doi.org/10.1287/msom.2020.0933</a>. The public panel has 26,114 records. At week 135, retain SKUs with eight complete weeks in at least two centers. Of 4,160 subsequent cells, 262 are missing. Treating gaps as zero or carrying forward the last order are alternative assumptions.</p>
 <p><b>Decision timing.</b> Before seeing orders, top up stock plus open POs toward a fixed multiple of the eight-week mean or the P90 of three- and four-week demand blocks from the last 12 weeks. The delay risk weights the four-week blocks. A shared weekly shock extends the two-week lead time by one week. Start with two weeks on hand and one due next week.</p>
 <p><b>Limits.</b> After local demand, same-week cross-shipping can use up to 10% of opening stock, retaining one week of average orders. Unserved units are lost. Stock weeks equal average closing inventory divided by average weekly orders. The simulation excludes freight costs. Only supplier delays vary across runs. This study makes no claims about Intel's actual inventory or service.</p></section>
-<details><summary>Explore the inventory models</summary>
-<p>Compare <a href="../extensions/statistical/index.html">statistical forecasts</a>, test <a href="../extensions/timesfm/index.html">TimesFM on short histories</a> or plan <a href="../extensions/launch/index.html">safety stock for a new product</a>. Each study has its own controls and sample.</p>
-</details>
 <details><summary>Source, scope and reproducibility</summary>
 <p>Intel microprocessor orders from <a href="https://pubsonline.informs.org/doi/10.1287/msom.2020.0933">Manary &amp; Willems (2022)</a>, available in the <a href="https://github.com/INFORMSJoC/2022.0136/blob/main/README.md">INFORMS Journal on Computing research archive</a>. The original panel spans 187 weeks and 86 SKUs. Forecast issue dates are unavailable. Forecast fields are excluded from planning.</p>
 <p>Outputs are illustrative simulations. The historical order sequence is fixed. The 200 paths measure sensitivity to an assumed supply shock model, with no claim about future confidence or actual Intel service levels.</p>
 </details>
-<footer><span>Historical orders &nbsp; / &nbsp; Simulated operations &nbsp; / &nbsp; Independent portfolio study</span><span><a href="../results/policies.csv">Policy CSV</a> &nbsp; · &nbsp; <a href="../results/week156.csv">Week 156 detail</a> &nbsp; · &nbsp; <a href="../audit/summary.md">SQL audit</a></span></footer>
+<footer><span>Historical Intel orders · Simulated operations</span><span><a href="https://github.com/Josh-VonNeumann/semiconductor-supply-planning/tree/main/inventory">Methods</a> &nbsp; · &nbsp; <a href="../results/policies.csv">Policy CSV</a> &nbsp; · &nbsp; <a href="../results/week156.csv">Week 156 detail</a> &nbsp; · &nbsp; <a href="../audit/summary.md">SQL audit</a></span></footer>
+<!-- site-end -->
+<div class="ui-related"><div class="ui-related-head"><h2>Technical studies</h2><a class="ui-hub-link" href="../extensions/index.html">Compare studies <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div><a class="ui-item ui-inventory" href="../extensions/statistical/index.html" data-to="statistical"><span class="ui-letter">A</span><span class="ui-item-text"><b>Forecasting &amp; safety stock</b><span>Compare AR(1) and seasonal ARIMA with and without a buffer.</span></span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="ui-item ui-inventory" href="../extensions/timesfm/index.html" data-to="timesfm"><span class="ui-letter">B</span><span class="ui-item-text"><b>TimesFM benchmark</b><span>Test a pretrained model with only eight weeks of orders.</span></span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="ui-item ui-inventory" href="../extensions/launch/index.html" data-to="launch"><span class="ui-letter">C</span><span class="ui-item-text"><b>New product launches</b><span>Borrow demand patterns from other centers and earlier chips.</span></span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div>
+<!-- /site-end -->
 </main>
 <script>
 const data=/*RESULTS*/;
@@ -148,6 +123,7 @@ function update(){
  el('comparison').innerHTML=rows.map(x=>`<tr class="${x===best && qualified.length?'selected':''}"><td>${x.rule}</td><td><div class="plot" aria-hidden="true"><span class="line"></span><span class="band" style="left:${pos(x.fill5)}%;width:${pos(x.fill95)-pos(x.fill5)}%"></span><span class="mean" style="left:${pos(x.fill)}%"></span></div></td><td>${pct(x.fill)}</td><td>${pct(x.fill5,1)} – ${pct(x.fill95,1)}</td><td>${x.wos.toFixed(2)}</td><td>${pct(x.transfer)}</td><td>${pct(x.hit95,1)}</td></tr>`).join('');
 }
 function review(){
+ el('week-comment').hidden=el('week').value!=='156';
  const rows=data.actions.filter(x=>x.week===+el('week').value);
  el('actions').innerHTML=rows.map(x=>`<tr><td>${x.sku} · ${x.dc}</td><td>${number(x.local_gap)}</td><td>${number(x.covered)}</td><td class="${x.residual?'warn':''}">${number(x.residual)}</td><td>${number(x.prior_inbound)}</td><td>${number(x.new_po)}</td><td>${!x.residual?'Verify cutoff':x.prior_inbound>=x.residual?'Ask to pull in':'Escalate gap'}</td></tr>`).join('')||'<tr><td colspan="7">No local gaps this week.</td></tr>';
 }

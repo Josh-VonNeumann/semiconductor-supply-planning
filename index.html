@@ -3,80 +3,88 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Semiconductor supply planning | Inventory and foundry decisions</title>
-<meta name="description" content="Two interactive planning cases. Compare inventory service under supplier delays and allocate constrained foundry capacity after a delivery miss.">
+<title>Semiconductor supply planning | Two cases and five technical studies</title>
+<meta name="description" content="Explore inventory planning with historical Intel orders and simulated foundry recovery. Open either main case or jump to one of five technical studies.">
+<!-- site-assets -->
+<link rel="icon" type="image/svg+xml" href="site/mark.svg">
+<link rel="stylesheet" href="site/base.css">
+<!-- /site-assets -->
 <link rel="stylesheet" href="portfolio.css">
 </head>
-<body>
-<header>
-<div class="wrap">
-<svg class="wafer" viewBox="0 0 440 310" aria-hidden="true">
-<defs>
-<pattern id="chips" x="0" y="0" width="25" height="21" patternUnits="userSpaceOnUse">
-<rect x="1" y="1" width="22" height="18" fill="#437184" fill-opacity=".24" stroke="#87bfca" stroke-opacity=".5" stroke-width=".75" rx="1.2"/>
-<path d="M4 15V5h6m4 10h6V9" stroke="#90c4cb" stroke-width=".7" fill="none" opacity=".36"/>
-</pattern>
-<clipPath id="round"><circle cx="218" cy="198" r="168"/></clipPath>
-</defs>
-<g transform="rotate(-19 218 198)">
-<circle cx="218" cy="198" r="180" fill="none" stroke="#a7e0e1" stroke-width=".9" stroke-opacity=".45" stroke-dasharray="2 5"/>
-<circle cx="218" cy="198" r="172" fill="none" stroke="#a7e0e1" stroke-width="1" stroke-opacity=".5"/>
-<g clip-path="url(#round)">
-<rect width="420" height="400" fill="url(#chips)"/>
-<path d="M151 106h22v18h-22zM226 64h22v18h-22zM251 148h22v18h-22zM276 148h22v18h-22zM251 169h22v18h-22zM101 190h22v18h-22zM326 211h22v18h-22z" fill="#58c7ba" opacity=".65"/>
-<path d="M176 211h22v18h-22zM201 211h22v18h-22zM301 106h22v18h-22z" fill="#e8aa63" opacity=".8"/>
-</g>
-</g>
-</svg>
-<nav aria-label="Portfolio resources">
-<span class="brand"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path fill="#76dac5" d="M0 0h9v9H0zM0 13h9v9H0zM13 13h9v9h-9z"/><path fill="#f1b76b" d="M13 0h9v9h-9z"/></svg>Supply chain analytics</span>
-<div class="links"><a href="Semiconductor-Supply-Planning.pdf">Two-page brief <span>PDF</span></a>
-<a href="https://github.com/Josh-VonNeumann/semiconductor-supply-planning">GitHub ↗</a></div>
-</nav>
-<div class="title">
-<h1>Semiconductor supply planning</h1>
-<p>Two decisions about customer service, from setting stock targets across warehouses to recovering a missed foundry delivery.</p>
-<div class="jump"><a href="#inventory">01 &nbsp; Inventory ↓</a><a href="#foundry">02 &nbsp; Foundry ↓</a></div>
-</div>
-</div>
+<body data-page="overview" data-share="/">
+<!-- site-nav -->
+<a href="#content" class="ui-skip">Skip to content</a>
+<header class="ui-top">
+<div class="ui-frame ui-bar">
+<a class="ui-brand" href="index.html" aria-current="page"><img alt="" width="30" height="30" src="site/mark.svg">Supply chain analytics</a>
+<nav aria-label="Portfolio" class="ui-global"><a class="ui-section" href="index.html" aria-current="page">Overview</a><a class="ui-section" href="inventory/index.html">Inventory planning</a><a class="ui-section" href="foundry/index.html">Foundry recovery</a></nav>
+<div class="ui-tools">
+<a class="ui-brief" href="Semiconductor-Supply-Planning.pdf"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v5h5M9 12h6m-6 4h5"/></svg>PDF brief</a><a href="https://github.com/Josh-VonNeumann/semiconductor-supply-planning" class="ui-code">GitHub <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<button type="button" data-directory aria-haspopup="dialog" class="ui-browse"
+ aria-keyshortcuts="Control+k Meta+k" title="All pages (Ctrl / ⌘ + K)"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>All pages</span></button>
+</div></div>
+
 </header>
-<main class="wrap" aria-label="Planning cases">
-<article id="inventory">
-<div class="eyebrow"><span>01 &nbsp; / &nbsp; Distribution</span><span class="source">Historical orders</span></div>
-<h2>Inventory &amp; cross-shipping</h2>
-<p class="question">How much stock protects 95% unit fill when suppliers slip and warehouses can share inventory?</p>
-<figure>
-<figcaption>Simulated years reaching 95% fill</figcaption>
-<div class="chartrow"><span>P90 target</span><div class="track"><i style="width:75%"></i></div><strong>75%</strong></div>
-<div class="chartrow"><span>Five weeks</span><div class="track"><i style="width:96%"></i></div><strong>96%</strong></div>
-<p class="note">200 paths · 20% weekly delay risk · Transfers enabled</p>
-</figure>
-<p class="insight">An extra <b>0.28 weeks of stock</b> lifts the chance of meeting the service target by 21 percentage points in this replay.</p>
-<div class="actions">
-<a class="primary" href="inventory/index.html">Explore inventory <span aria-hidden="true">→</span></a>
-<a class="study" href="extensions/index.html" aria-label="Three technical studies for inventory">3 technical studies <span aria-hidden="true">↗</span></a>
+
+<dialog class="ui-directory" aria-labelledby="ui-directory-title">
+<div class="ui-dir-head"><h2 id="ui-directory-title">All pages</h2>
+<button type="button" class="ui-close" aria-label="Close menu" autofocus><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+<a class="ui-dir-overview" href="index.html" aria-current="page"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Portfolio overview</a>
+<div class="ui-dir-cols"><div class="ui-dir-group ui-inventory"><a class="ui-dir-main" href="inventory/index.html">Inventory planning<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="ui-dir-hub" href="extensions/index.html">Technical studies<span>Compare all 3 <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a><a class="ui-item ui-inventory" href="extensions/statistical/index.html" data-to="statistical"><span class="ui-letter">A</span><span class="ui-item-text"><b>Forecasting &amp; safety stock</b></span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="ui-item ui-inventory" href="extensions/timesfm/index.html" data-to="timesfm"><span class="ui-letter">B</span><span class="ui-item-text"><b>TimesFM benchmark</b></span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="ui-item ui-inventory" href="extensions/launch/index.html" data-to="launch"><span class="ui-letter">C</span><span class="ui-item-text"><b>New product launches</b></span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div><div class="ui-dir-group ui-foundry"><a class="ui-dir-main" href="foundry/index.html">Foundry recovery<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="ui-dir-hub" href="foundry/studies/index.html">Technical studies<span>Compare both <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a><a class="ui-item ui-foundry" href="foundry/studies/allocation/index.html" data-to="allocation"><span class="ui-letter">A</span><span class="ui-item-text"><b>Shared capacity allocation</b></span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="ui-item ui-foundry" href="foundry/studies/risk/index.html" data-to="risk"><span class="ui-letter">B</span><span class="ui-item-text"><b>Yield &amp; cycle time risk</b></span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div></div>
+<div class="ui-dir-end"><a class="" href="Semiconductor-Supply-Planning.pdf"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v5h5M9 12h6m-6 4h5"/></svg>Two-page brief</a>
+<a href="https://github.com/Josh-VonNeumann/semiconductor-supply-planning">GitHub <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+</dialog>
+<script src="site/interactions.js" defer></script>
+<!-- /site-nav -->
+<main id="content" class="ui-frame">
+<div class="home-intro">
+<h1>Semiconductor supply planning</h1>
+<p>Two interactive cases and five technical studies cover inventory, wafer capacity and delivery risk.</p>
+</div>
+<div class="home-jump"><a href="#inventory">Inventory <span>· 3 studies</span> ↓</a><a href="#foundry">Foundry <span>· 2 studies</span> ↓</a></div>
+<div class="projects">
+<article id="inventory" class="ui-inventory">
+<a class="case-link primary" href="inventory/index.html">
+<img class="case-visual" src="site/distribution.svg" width="400" height="330" alt="">
+<span class="case-number">01 <span></span> Distribution</span>
+<h2>Inventory planning</h2>
+<p>How much stock do five warehouses need to fill 95% of demand?</p>
+<span class="case-cta">Open inventory case <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span>
+</a>
+<div class="case-scope"><span>Data</span><p>52 weeks of historical Intel orders for 24 SKUs, with simulated supplier delays and stock transfers.</p></div>
+<div class="group-head"><h3>Technical studies</h3><a href="extensions/index.html">Compare all 3 <span aria-hidden="true">→</span></a></div>
+<div class="case-items">
+<!-- inventory-links -->
+<a class="ui-item ui-inventory" href="extensions/statistical/index.html" data-to="statistical"><span class="ui-letter">A</span><span class="ui-item-text"><b>Forecasting &amp; safety stock</b><span>Compare AR(1) and seasonal ARIMA with and without a buffer.</span></span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+<a class="ui-item ui-inventory" href="extensions/timesfm/index.html" data-to="timesfm"><span class="ui-letter">B</span><span class="ui-item-text"><b>TimesFM benchmark</b><span>Test a pretrained model with only eight weeks of orders.</span></span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+<a class="ui-item ui-inventory" href="extensions/launch/index.html" data-to="launch"><span class="ui-letter">C</span><span class="ui-item-text"><b>New product launches</b><span>Borrow demand patterns from other centers and earlier chips.</span></span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+<!-- /inventory-links -->
 </div>
 </article>
-<article class="fab" id="foundry">
-<div class="eyebrow"><span>02 &nbsp; / &nbsp; Manufacturing</span><span class="source">Synthetic shortfall</span></div>
-<h2>Foundry delivery recovery</h2>
-<p class="question">When a foundry misses by 207,000 die, which lots should move forward and how much reserve should ship?</p>
-<figure>
-<figcaption>Worst-case backlog in late die-weeks</figcaption>
-<div class="chartrow"><span>Reserve only</span><div class="track"><i style="width:100%"></i></div><strong>307k</strong></div>
-<div class="chartrow"><span>+ 4 pull-ins</span><div class="track"><i style="width:41.368%"></i></div><strong>127k</strong></div>
-<p class="note">3 release scenarios · 107,000 reserve die in both plans</p>
-</figure>
-<p class="insight">Paying <b>$3,200 to advance four lots</b> avoids $3,600 in modeled delay charges. The $400 margin hinges on the supplier quote.</p>
-<div class="actions">
-<a class="primary" href="foundry/index.html">Explore recovery <span aria-hidden="true">→</span></a>
-<a class="study" href="foundry/studies/index.html" aria-label="Two technical studies for foundry recovery">2 technical studies <span aria-hidden="true">↗</span></a>
+<article id="foundry" class="ui-foundry">
+<a class="case-link primary" href="foundry/index.html">
+<img class="case-visual" src="site/fabrication.svg" width="400" height="330" alt="">
+<span class="case-number">02 <span></span> Manufacturing</span>
+<h2>Foundry recovery</h2>
+<p>How can a foundry clear a 207,000-chip backlog by week 16?</p>
+<span class="case-cta">Open foundry case <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span>
+</a>
+<div class="case-scope"><span>Data</span><p>A synthetic supplier shortfall. The studies add simulated routes and lot completions from SMT2020.</p></div>
+<div class="group-head"><h3>Technical studies</h3><a href="foundry/studies/index.html">Compare both <span aria-hidden="true">→</span></a></div>
+<div class="case-items">
+<!-- foundry-links -->
+<a class="ui-item ui-foundry" href="foundry/studies/allocation/index.html" data-to="allocation"><span class="ui-letter">A</span><span class="ui-item-text"><b>Shared capacity allocation</b><span>Allocate wafer starts and five early delivery slots across three products.</span></span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+<a class="ui-item ui-foundry" href="foundry/studies/risk/index.html" data-to="risk"><span class="ui-letter">B</span><span class="ui-item-text"><b>Yield &amp; cycle time risk</b><span>Test those commitments on 10,000 yield and cycle time paths.</span></span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+<!-- /foundry-links -->
+<div class="case-path"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 3v10q0 3 3 3h11m-5-5 5 5-5 5"/></svg>
+<p><b>Try both.</b> Start with <a href="foundry/studies/allocation/index.html?plan=step">6% extra cover in A</a>, then test that plan in B. How often do all three products ship on time?</p></div>
 </div>
 </article>
-</main>
-<footer class="wrap">
-<p>Independent case studies. The inventory analysis replays historical Intel orders. The foundry studies add SMT2020 simulation data. All operating outcomes and costs are modeled.</p>
-<div class="links"><a href="https://doi.org/10.1287/msom.2020.0933">Order data</a><a href="https://p2schedgen.fernuni-hagen.de/downloads/simulation">Fab benchmark</a></div>
+</div>
+<footer class="home-foot">
+<p>Independent analysis. All service outcomes and costs are modeled.</p>
+<div><a href="https://doi.org/10.1287/msom.2020.0933">Intel order study ↗</a><a href="https://p2schedgen.fernuni-hagen.de/downloads/simulation">SMT2020 benchmark ↗</a></div>
 </footer>
+</main>
 </body>
 </html>

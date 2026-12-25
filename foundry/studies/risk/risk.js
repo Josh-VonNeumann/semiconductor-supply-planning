@@ -52,7 +52,7 @@ function showRisk() {
   el("tail").textContent = "Moving from 6% to 10% cover costs another $1,375. "+
     (added?number(added)+" more paths clear every deadline. ":"The same number of paths clear. ")+
     (reduction?"The worst 5% gap falls by "+number(reduction)+" die on average.":"The worst 5% gap also stays the same.");
-  el("allocation").href = el("tabPlan").href = "../allocation/index.html?plan="+selected;
+  el("allocation").href = "../allocation/index.html?plan="+selected;
   el("sweep").hidden = condition!=="joint";
   el("cover").value = data.plans.find(p=>p.plan===selected).cover_pct;
   displayGrid();
@@ -64,16 +64,29 @@ function displayGrid() {
     ["Worst 5% gap",number(g.cvar95_short_die)],["Lots · P1 / P4 / P9",[g.p1_lots,g.p4_lots,g.p9_lots].join(" / ")]].map(
       ([label,value])=>"<div><small>"+label+"</small><b>"+value+"</b></div>").join("");
   el("gridNote").textContent = "Reserve by product, in thousands of die, is "+[g.p1_bank_k,g.p4_bank_k,g.p9_bank_k].join(" / ")+". Expected premium plus delay is "+money(g.mean_score_usd)+".";
-  [...el("grid").children].forEach((bar,j)=>bar.setAttribute("aria-pressed",String(i===j)));
+  el("cover").setAttribute("aria-valuetext",i+"% extra cover");
+  el("less").disabled = i===0;
+  el("more").disabled = i===data.grid.length-1;
+  [...el("grid").children].forEach((bar,j)=>bar.classList.toggle("chosen",i===j));
 }
+// The range is the single accessible chart input. The bars also respond to direct taps.
+function setCover(value) {
+  const slider = el("cover");
+  slider.value = value;
+  slider.dispatchEvent(new Event("input",{bubbles:true}));
+  slider.dispatchEvent(new Event("change",{bubbles:true}));
+}
+el("less").addEventListener("click",()=>setCover(Number(el("cover").value)-1));
+el("more").addEventListener("click",()=>setCover(Number(el("cover").value)+1));
 data.grid.forEach(g=>{
-  const b = document.createElement("button");
-  b.type="button";
-  b.title=g.cover_pct+"% cover, "+percent(g.all_clear_pct)+" all clear";
-  b.setAttribute("aria-label",b.title);
-  b.style.height=g.all_clear_pct+"%";
-  b.addEventListener("click",()=>{el("cover").value=g.cover_pct;displayGrid()});
-  el("grid").append(b);
+  const bar = document.createElement("span");
+  bar.title=g.cover_pct+"% cover, "+percent(g.all_clear_pct)+" all clear";
+  bar.style.height=g.all_clear_pct+"%";
+  el("grid").append(bar);
+});
+el("grid").addEventListener("click",event=>{
+  const rect = el("grid").getBoundingClientRect();
+  setCover(Math.floor((event.clientX-rect.left)*data.grid.length/rect.width));
 });
 el("timing").innerHTML = rowsHTML(data.timing.map(t=>[t.part,t.days,percent(t.fit_pct),percent(t.lognormal_pct),percent(t.later_pct)]));
 buttons.forEach(b=>b.addEventListener("click",()=>{selected=b.dataset.plan;showRisk()}));

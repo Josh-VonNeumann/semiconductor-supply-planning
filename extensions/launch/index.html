@@ -3,22 +3,58 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Can an older chip guide a new product launch? | Inventory studies</title>
+<title>New product launches | Semiconductor supply planning</title>
+<meta name="description" content="Plan safety stock with just eight weeks of orders. Compare local history, pooled warehouse demand and patterns from earlier product generations.">
+<!-- site-assets -->
+<link rel="icon" type="image/svg+xml" href="../../site/mark.svg">
+<link rel="stylesheet" href="../../site/base.css">
+<link rel="stylesheet" href="../../site/analysis.css">
+<!-- /site-assets -->
 <link rel="stylesheet" href="../studies.css">
 </head>
-<body>
-<main>
-<header><span class="cap">01 &nbsp; Inventory &nbsp; / &nbsp; Technical studies</span>
-<div class="row"><a href="../../inventory/index.html">← Inventory dashboard</a><a href="../index.html">All studies</a><a href="https://github.com/Josh-VonNeumann/semiconductor-supply-planning/tree/main/extensions/launch">Code and methods</a></div></header>
-<nav class="tabs" aria-label="Inventory studies">
-<a href="../statistical/index.html">A &nbsp; Statistical forecasting</a>
-<a href="../timesfm/index.html">B &nbsp; TimesFM</a>
-<a href="../launch/index.html" aria-current="page">C &nbsp; New products</a>
-</nav>
-<h1>Can an older chip guide a new product launch?</h1>
-<p class="intro">After eight calendar weeks of orders, compare local estimates with network forecasts and demand patterns borrowed from a previous generation. Check what can be delivered before the first new purchase arrives.</p>
+<body data-page="launch" data-share="extensions/launch/" class="ui-inventory">
+<!-- site-nav -->
+<a href="#content" class="ui-skip">Skip to content</a>
+<header class="ui-top">
+<div class="ui-frame ui-bar">
+<a class="ui-brand" href="../../index.html"><img alt="" width="30" height="30" src="../../site/mark.svg">Supply chain analytics</a>
+<nav aria-label="Portfolio" class="ui-global"><a class="ui-section" href="../../index.html">Overview</a><a class="ui-section is-section" href="../../inventory/index.html">Inventory planning</a><a class="ui-section" href="../../foundry/index.html">Foundry recovery</a></nav>
+<div class="ui-tools">
+<a class="ui-brief" href="../../Semiconductor-Supply-Planning.pdf"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v5h5M9 12h6m-6 4h5"/></svg>PDF brief</a><a href="https://github.com/Josh-VonNeumann/semiconductor-supply-planning" class="ui-code">GitHub <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<button type="button" data-directory aria-haspopup="dialog" class="ui-browse"
+ aria-keyshortcuts="Control+k Meta+k" title="All pages (Ctrl / ⌘ + K)"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>All pages</span></button>
+</div></div>
+
+<div class="ui-sub">
+<nav class="ui-frame ui-tabs" aria-label="Inventory planning"><a class="ui-main-tab" href="../../inventory/index.html"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 20V4m0 16h16M8 16v-4m5 4V5m5 11V8"/></svg>Main case</a><a class="ui-study-label" href="../index.html"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>Technical studies</a><a class="ui-study-tab" href="../statistical/index.html" data-to="statistical"><span>A</span> Forecasting</a><a class="ui-study-tab" href="../timesfm/index.html" data-to="timesfm"><span>B</span> TimesFM</a><a class="ui-study-tab" href="index.html" aria-current="page" data-to="launch"><span>C</span> New products</a></nav>
+<div class="ui-frame ui-crumb"><a class="" href="../../inventory/index.html">Inventory planning</a><span aria-hidden="true">/</span>
+<button type="button" data-directory aria-haspopup="dialog">New products<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+</div>
+</header>
+
+<dialog class="ui-directory" aria-labelledby="ui-directory-title">
+<div class="ui-dir-head"><h2 id="ui-directory-title">All pages</h2>
+<button type="button" class="ui-close" aria-label="Close menu" autofocus><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+<a class="ui-dir-overview" href="../../index.html"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Portfolio overview</a>
+<div class="ui-dir-cols"><div class="ui-dir-group ui-inventory"><a class="ui-dir-main" href="../../inventory/index.html">Inventory planning<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="ui-dir-hub" href="../index.html">Technical studies<span>Compare all 3 <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a><a class="ui-item ui-inventory" href="../statistical/index.html" data-to="statistical"><span class="ui-letter">A</span><span class="ui-item-text"><b>Forecasting &amp; safety stock</b></span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="ui-item ui-inventory" href="../timesfm/index.html" data-to="timesfm"><span class="ui-letter">B</span><span class="ui-item-text"><b>TimesFM benchmark</b></span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="ui-item ui-inventory" href="index.html" aria-current="page" data-to="launch"><span class="ui-letter">C</span><span class="ui-item-text"><b>New product launches</b></span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div><div class="ui-dir-group ui-foundry"><a class="ui-dir-main" href="../../foundry/index.html">Foundry recovery<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="ui-dir-hub" href="../../foundry/studies/index.html">Technical studies<span>Compare both <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a><a class="ui-item ui-foundry" href="../../foundry/studies/allocation/index.html" data-to="allocation"><span class="ui-letter">A</span><span class="ui-item-text"><b>Shared capacity allocation</b></span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="ui-item ui-foundry" href="../../foundry/studies/risk/index.html" data-to="risk"><span class="ui-letter">B</span><span class="ui-item-text"><b>Yield &amp; cycle time risk</b></span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div></div>
+<div class="ui-dir-end"><a class="" href="../../Semiconductor-Supply-Planning.pdf"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v5h5M9 12h6m-6 4h5"/></svg>Two-page brief</a>
+<a href="https://github.com/Josh-VonNeumann/semiconductor-supply-planning">GitHub <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+</dialog>
+<script src="../../site/interactions.js" defer></script>
+<!-- /site-nav -->
+<main id="content">
+<div class="page-heading">
+<div><div class="page-meta">Study 01C   ·   Demand transfer</div><h1>New product launches</h1></div>
+<!-- view-tools -->
+<div class="ui-viewtools">
+<button type="button" data-reset disabled><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></svg>Reset</button>
+<button type="button" data-copy><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 .1l3-3a5 5 0 0 0-7-7l-2 2m3 6a5 5 0 0 0-7 0l-3 3a5 5 0 1 0 7 7l2-2"/></svg>Copy view</button>
+<span class="ui-copy-status" role="status"></span></div>
+<!-- /view-tools -->
+<p class="lead">Plan safety stock with just eight weeks of orders. Compare local history, pooled warehouse demand and patterns from earlier product generations.</p>
+</div>
 <div class="controls">
-<label>Evaluation period<select id="period"><option value="4q">Generation 4 · First 13 planning weeks</option><option value="4y">Generation 4 · Full 52 weeks</option><option value="5q">Generation 5 · First 13 planning weeks</option></select></label>
+<label>Evaluation period<select id="period"><option value="4q">Generation 4 · First 13 weeks</option><option value="4y">Generation 4 · Full 52 weeks</option><option value="5q">Generation 5 · First 13 weeks</option></select></label>
 <label>Missing observations<select id="gap"><option value="zero">Zero orders</option><option value="carry">Last observed order</option></select></label>
 </div>
 <div aria-live="polite"><div class="metrics" id="metrics"></div><p class="finding" id="finding"></p></div>
@@ -47,7 +83,10 @@
 <p class="note">Demand covers three or four weeks, depending on lead time. Safety stock here is P90 minus expected demand. The multiplier applies to the full P90. The purchase covers any positive gap between that scaled target and stock on hand plus open orders.</p>
 </section>
 <footer><span>Historical Intel orders &nbsp; / &nbsp; Simulated operations</span>
-<div class="row"><a href="outcomes.csv">Results CSV</a><a href="service_bound.csv">Service ceiling</a><a href="decisions.csv">First purchases</a><a href="https://github.com/Josh-VonNeumann/semiconductor-supply-planning/tree/main/extensions/launch">Reproduce on GitHub</a></div></footer>
+<div class="row"><a href="outcomes.csv">Results CSV</a><a href="service_bound.csv">Service ceiling</a><a href="decisions.csv">First purchases</a><a href="https://github.com/Josh-VonNeumann/semiconductor-supply-planning/tree/main/extensions/launch">Code and methods</a></div></footer>
+<!-- site-end -->
+<nav class="ui-end" aria-label="Continue exploring"><a class="ui-return" href="../timesfm/index.html" data-to="timesfm"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg>TimesFM benchmark</a><a class="ui-next" href="../../inventory/index.html" data-to="inventory">Back to main case &nbsp; / &nbsp; Inventory planning<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></nav>
+<!-- /site-end -->
 </main>
 <script src="data.js"></script>
 <script src="../common.js"></script>
@@ -69,7 +108,7 @@ function compare(){
   $("sample").textContent=local.skus+" SKUs · "+local.donors+" with an earlier generation · 200 paths";
   $("last").textContent=year?"Runs ≥95%":"First 4-week WAPE ↓";
   $("policies").innerHTML=rows.map(r=>row([nameOf(r.model),r.scale+"%",pct(r[fill]),bar(r[stock],year?3.6:7,weeks(r[stock])),year?r.hits+" / 200":pct(r.wape_1)],r===local?"best":r===stage?"extra":"")).join("");
-  $("explain").textContent="The green row is the policy selected on generation 3. Stock measures average closing units divided by mean weekly orders over the selected period. "+(year?"Annual fill combines 52 planning weeks for each SKU.":"WAPE scores each center’s first four-week total forecast after eight calendar weeks.");
+  $("explain").textContent="The generation 3 comparison favored the local rule. Stock measures average closing units divided by mean weekly orders over the selected period. "+(year?"Annual fill combines 52 planning weeks for each SKU.":"WAPE scores each center’s first four-week total forecast after eight calendar weeks.");
   $("limit").textContent="Each path starts with two weeks on hand and one due next week. New orders take two weeks, or three with a 20% delay probability. Assume all demand is met after the first new delivery. Under the original transfer rules, at most "+bound.hits13_max+" of 200 runs could reach 95% fill in the first 13 weeks for this sample.";
   const eq=loadTable("equal_stock").find(r=>r.gen===4&&r.weeks===52);
   $("match").textContent="Stock-matched diagnostic (generation 4, 52 weeks, zero-filled gaps). When both rules hold about "+weeks(eq.local_stock)+" weeks of inventory, matched stage reaches 95% in "+eq.age_hits+" runs and local history in "+eq.local_hits+". This comparison uses a multiplier chosen after observing the outcomes.";
