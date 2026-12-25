@@ -67,9 +67,9 @@ td,th{padding:3px 4px}.scroll{overflow:visible}select{appearance:none;padding:0;
 }
 </style>
 <main>
-<nav class="row" style="margin-bottom:15px;font-size:14px;font-weight:600"><a href="../index.html">← 01 &nbsp; Inventory</a><span><a href="https://github.com/Josh-VonNeumann/semiconductor-supply-planning/tree/main/foundry">GitHub</a> &nbsp; · &nbsp; <a href="../Semiconductor-Supply-Planning.pdf">PDF brief</a></span></nav>
+<nav class="row" style="margin-bottom:15px;font-size:14px;font-weight:600"><a href="../index.html">← Portfolio</a><span><a href="studies/index.html">Technical studies</a> &nbsp; · &nbsp; <a href="https://github.com/Josh-VonNeumann/semiconductor-supply-planning/tree/main/foundry">GitHub</a> &nbsp; · &nbsp; <a href="../Semiconductor-Supply-Planning.pdf">PDF brief</a></span></nav>
 <header>
-<div class="row"><span class="kicker">Semiconductor supply planning &nbsp; / &nbsp; 02 &nbsp; Foundry &nbsp; / &nbsp; Part A</span><span class="tag">Synthetic exercise · All figures assumed</span></div>
+<div class="row"><span class="kicker">Semiconductor supply planning &nbsp; / &nbsp; 02 &nbsp; Foundry &nbsp; / &nbsp; Single product</span><span class="tag">Synthetic exercise · All figures assumed</span></div>
 <h1>Recover the 207,000-die shortfall by week 15</h1>
 <p class="lead">Authorize <b>$16,040</b> in premiums. Secure 107,000 tested die for W14 and advance four W15 lots to W13. Extra wafer starts would arrive in W21, five weeks after the recovery deadline.</p>
 <div class="metrics">
@@ -119,10 +119,12 @@ td,th{padding:3px 4px}.scroll{overflow:visible}select{appearance:none;padding:0;
 <h2>What changes the decision?</h2>
 <p>Of 3,996 plans, 144 clear all backorders by W16 and stay clear through W21. At an assumed 2¢ per late die-week, four pull-ins cut worst exposure from 307,000 to 127,000 die-weeks versus the least expensive feasible plan. The $3,600 penalty reduction exceeds the $3,200 premium by just <b>$400</b>. At 1¢ choose zero pull-ins. At 3¢ choose five.</p>
 <p><b>Scenario assumptions.</b> One lot has 25 wafers × 1,000 gross die. Regular output is 40 lots/week at 90%. Delayed lots release at W14/84% (base), W15/80% (downside) or W14/88% (upside). Caps and incremental prices are 110,000 reserve die at $120 per thousand, five pull-ins at $800 per lot and five new lots at $1,500 per lot. Assume no other inventory, disruption, transit delay, holding charge or reserve refill cost. All costs are illustrative USD.</p>
+<details><summary>Explore the three-product case</summary>
+<p>Carry the same W12 gap into <a href="studies/allocation/index.html">shared capacity planning</a>, then <a href="studies/risk/index.html">test yield and cycle risk</a>. Those studies use SMT2020 simulation data, new call-offs and competing products. Their operating conditions and cost totals differ from this single-product brief.</p></details>
 <details><summary>Model boundaries and sensitivity</summary>
 <p>All decisions are locked before W13. The model minimizes incremental premiums plus the largest total end-of-week backlog charge across the three paths. No probabilities are assigned. Assumed regular lots have no competing demand, and reserve stock is available only once. The 33 completed W12 lots are separate from the five delayed lots. Site qualification, test and shipping capacity must be verified before deployment.</p>
 <div class="scroll"><table><thead><tr><th>¢ per die-week</th><th>Bank (k)</th><th>Pull</th><th>Starts</th><th>Premium</th><th>Worst score</th></tr></thead><tbody id="rates"></tbody></table></div></details>
-<nav><p><a href="../index.html">← Inventory review</a> &nbsp;·&nbsp; <a href="weekly.csv" download>Weekly flows</a> &nbsp;·&nbsp; <a href="sensitivity.csv" download>Penalty sensitivity</a> &nbsp;·&nbsp; <a href="README.md">Model notes</a></p></nav>
+<nav><p><a href="../inventory/index.html">← Inventory review</a> &nbsp;·&nbsp; <a href="weekly.csv" download>Weekly flows</a> &nbsp;·&nbsp; <a href="sensitivity.csv" download>Penalty sensitivity</a> &nbsp;·&nbsp; <a href="README.md">Model notes</a></p></nav>
 </footer>
 </main>
 <script>

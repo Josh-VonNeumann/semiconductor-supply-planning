@@ -1,5 +1,7 @@
 # Foundry delivery recovery
 
+[Portfolio](../README.md) · [Open the two technical studies](https://josh-vonneumann.github.io/semiconductor-supply-planning/foundry/studies/) · [Study data and assumptions](studies/README.md)
+
 Open [the interactive supplier review](https://josh-vonneumann.github.io/semiconductor-supply-planning/foundry/) or open `foundry/index.html` offline. Switch between seven actions and three release scenarios to see weekly receipts, shipments, backlog and stock. Print the default view on A4 for a one-page decision brief.
 
 **All operational figures, costs, constraints and timing are synthetic.** This stand-alone exercise uses no company records or forecasts. Its decision is made at the close of week 12 (W12) for a single fungible part. A die is one chip cut from a wafer. Only tested, qualified die can be shipped.
@@ -41,6 +43,13 @@ Each action commits three integers before W13. The solver enumerates all 111 × 
 For each scenario and week, opening net balance plus receipts less 900,000 due becomes closing net balance. Positive balances become stock and negative balances become backlog. Weekly shipments cannot exceed available stock plus receipts or outstanding demand including prior backlog. The score is the incremental action premium plus the assumed unit charge times the largest cumulative end-of-week backlog across paths, W13 through W21. The W12 shortfall is already incurred and equal across actions. Ties favor lower cash spend, then the first enumerated action.
 
 The first four pull-ins each remove 45,000 die-weeks of downside exposure for $800 per lot. The fifth removes only 32,500 because the remaining W14 downside gap is just 10,000. At 2¢ its $650 modeled benefit falls below its $800 quote. Changing the charge to 1¢ selects zero pull-ins. At 3¢ all five are justified. A lower downside yield, later hold release or reserve below 107,000 invalidates the clearance guarantee and requires replanning.
+
+## Extend the decision
+
+- [A · Shared capacity](studies/allocation/README.md) adds two products, new orders, route-specific tool hours and integer overtime purchases. Under a five-slot limit the nine separate pull-in requests cannot be honored.
+- [B · Yield and cycle risk](studies/risk/README.md) tests the fixed releases from A on 10,000 paired paths. A fifth P1 start materially changes deadline reliability, but an arrival ceiling still constrains service.
+
+These studies reuse the opening gap with the downside W15 receipt fixed. Their new orders and cycle assumptions differ from this single-part exercise. [SMT2020](studies/README.md) supplies benchmark route loads and simulated lot completions. The original brief remains fully synthetic.
 
 ## Reproduce
 

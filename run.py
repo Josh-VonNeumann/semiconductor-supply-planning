@@ -91,7 +91,9 @@ def rebuild(path):
     template = (ROOT / "dashboard.html.in").read_text(encoding="utf-8")
     data = json.dumps(dict(rows=rows, actions=actions), separators=(",", ":"), allow_nan=False)
     html = template.replace("/*RESULTS*/", data)
-    (ROOT / "index.html").write_text(html, encoding="utf-8", newline="\n")
+    dashboard = ROOT / "inventory" / "index.html"
+    dashboard.parent.mkdir(exist_ok=True)
+    dashboard.write_text(html, encoding="utf-8", newline="\n")
     print(f"Built {len(rows)} policy comparisons and {len(actions)} weekly exceptions.")
 
 

@@ -2,7 +2,7 @@
 
 [Open the interactive studies](https://josh-vonneumann.github.io/semiconductor-supply-planning/extensions/) · [Return to the two planning cases](../README.md)
 
-The [inventory dashboard](https://josh-vonneumann.github.io/semiconductor-supply-planning/) compares four replenishment rules. These studies examine three decisions behind a weekly order. Each directory contains the model, tests, assumptions, CSV results and a standalone demo.
+The [inventory dashboard](https://josh-vonneumann.github.io/semiconductor-supply-planning/inventory/) compares four replenishment rules. These studies examine three decisions behind a weekly order. Each directory contains the model, tests, assumptions, CSV results and a standalone demo.
 
 | Study | Decision | Main finding |
 |---|---|---|
